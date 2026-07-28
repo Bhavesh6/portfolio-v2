@@ -1,0 +1,8 @@
+# backups of the previous version of the site, kept locally only
+*.bak
+
+# OS / editor noise
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/

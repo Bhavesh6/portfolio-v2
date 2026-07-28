@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#788cbe" stroke-opacity="0.075" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="bloom" cx="78%" cy="18%" r="62%">
+      <stop offset="0%" stop-color="#ff3d78" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#ff3d78" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#070a10"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#bloom)"/>
+
+  <!-- the robot, same drawing as the site -->
+  <g transform="translate(830, 132) scale(0.78)" fill="none" stroke="#f2f4f8" stroke-width="9"
+     stroke-linecap="round" stroke-linejoin="round">
+    <path d="M211 96c-6-20 12-26 6-44"/>
+    <circle cx="216" cy="44" r="12" fill="#ff3d78" stroke="#ff3d78"/>
+    <path d="M104 96h212c9 0 16 7 16 16v150c0 9-7 16-16 16H104c-9 0-16-7-16-16V112c0-9 7-16 16-16z" fill="#0f1420"/>
+    <path d="M72 158h16v56H72zM332 158h16v56h-16z"/>
+    <rect x="130" y="142" width="66" height="74" rx="28" fill="#ff3d78" stroke="none"/>
+    <rect x="224" y="142" width="66" height="74" rx="28" fill="#ff3d78" stroke="none"/>
+    <path d="M186 278v26M234 278v26"/>
+    <path d="M122 304h176c8 0 14 6 14 14v106c0 8-6 14-14 14H122c-8 0-14-6-14-14V318c0-8 6-14 14-14z" fill="#0f1420"/>
+    <path d="M172 340h76v58h-76z" fill="#2a1420" stroke="#ff3d78"/>
+    <path d="M108 344c-28 6-40 26-36 52M312 344c28 6 40 26 36 52"/>
+    <path d="M168 434v48M146 486h44"/>
+    <path d="M252 434v48M230 486h44"/>
+  </g>
+
+  <text x="92" y="243" font-family="Bricolage Grotesque, Segoe UI, Arial, sans-serif"
+        font-size="76" font-weight="800" fill="#f2f4f8" letter-spacing="-2.5">I build hardware</text>
+  <text x="92" y="327" font-family="Bricolage Grotesque, Segoe UI, Arial, sans-serif"
+        font-size="76" font-weight="800" fill="#f2f4f8" letter-spacing="-2.5">that works when</text>
+  <text x="92" y="411" font-family="Bricolage Grotesque, Segoe UI, Arial, sans-serif"
+        font-size="76" font-weight="800" fill="#ff3d78" letter-spacing="-2.5">the internet doesn't</text>
+  <path d="M92 431c150-11 300-14 470-6" fill="none" stroke="#ff3d78" stroke-width="7"
+        stroke-linecap="round" opacity="0.6"/>
+
+  <text x="92" y="507" font-family="JetBrains Mono, Consolas, monospace"
+        font-size="27" fill="#a5adbf" letter-spacing="2.5">Bhavesh Waghmare</text>
+  <text x="92" y="549" font-family="JetBrains Mono, Consolas, monospace"
+        font-size="23" fill="#7c859c" letter-spacing="2">Embedded systems / robotics / IoT</text>
+</svg>
