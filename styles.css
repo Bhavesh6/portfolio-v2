@@ -147,6 +147,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   overflow: visible;
 }
 .ico { width: 1.15em; height: 1.15em; flex: none; }
+/* Solid marks like the GitHub octocat. Relying on the path's own fill
+   attribute was not enough: the inherited fill:none above still won, so
+   only fragments of the logo drew. Set it on the svg and it inherits. */
+.ico-solid { fill: currentColor; stroke: none; }
 .panel-ico, .feat-ico { width: 2.6rem; height: 2.6rem; stroke-width: 1.7; }
 .idx-ico { width: 2rem; height: 2rem; stroke-width: 1.8; color: var(--hot); }
 .win-ico { width: 2.4rem; height: 2.4rem; stroke-width: 1.7; color: var(--hot); }
