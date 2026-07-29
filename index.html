@@ -510,9 +510,10 @@
               never something the tank depends on.
             </p>
             <ul class="feat-points">
-              <li>Dashboard froze after long uptime. The cause was duplicate async route registration, not load</li>
-              <li>The feed schedule fired hundreds of times a second until a lastFedMinute guard pinned it to one</li>
-              <li>Cloud watchdog reboots the board if the cloud drops for five minutes while Wi-Fi is fine</li>
+              <li>Feeds the fish, cycles the pump and drives four relays with no internet at all</li>
+              <li>Holds long uptime, once a dashboard freeze was traced to duplicate async route registration</li>
+              <li>Recovers itself: missed feeds detected on boot, and a watchdog reboot if the cloud hangs</li>
+              <li>Relay states restored from NVS, so a power cut cannot change what is switched on</li>
             </ul>
             <div class="feat-foot">
               <span class="stack">ESP32 / AsyncWebServer / SPIFFS / Arduino IoT Cloud</span>
@@ -561,11 +562,11 @@
               cloud fully down. Only the app and voice control need the internet.
             </p>
             <ul class="feat-points">
-              <li>Wi-Fi transmit bursts were browning out nodes, fixed with bulk caps on both rails</li>
-              <li>Cut the relay VCC and JD-VCC jumper: 3.3V for a clean turn off, 5V for coil power</li>
-              <li>No flicker boot reads NVS first, then drives the GPIO straight to the right state</li>
-              <li>Only a heap health watchdog may restart a node. Wi-Fi trouble never does</li>
-              <li>RainMaker's Fan device type has a crash bug, so every fan runs as a Switch</li>
+              <li>Five nodes and eleven relays running a whole house, on hand wired bare modules</li>
+              <li>Wall switches keep working with Wi-Fi and the cloud completely down</li>
+              <li>No flicker boot: reads NVS, then drives each GPIO straight to the right state</li>
+              <li>Stays up through Wi-Fi bursts, with bulk caps on both rails to stop brownouts</li>
+              <li>Only a heap health watchdog may restart a node, never a Wi-Fi wobble</li>
             </ul>
             <div class="feat-foot">
               <span class="stack">ESP32-WROOM-32E / ESP RainMaker / NVS</span>
@@ -588,10 +589,10 @@
               and TPA3110 Class-D amplification, and live EQ tuning over I2C.
             </p>
             <ul class="feat-points">
-              <li>Every decision, mistake and fix documented before a single part is soldered</li>
-              <li>Caught the I2S clock direction backwards in V1, which would have meant silence</li>
-              <li>Corrected to the DSP as clock master, running off a 12.288MHz crystal</li>
-              <li>CY7C68013A repurposed as a DIY USBi programmer</li>
+              <li>Four channels of Class-D with live EQ tuning over I2C</li>
+              <li>Whole design documented and reviewed before a single part is soldered</li>
+              <li>I2S clocking settled: the DSP is master, running off a 12.288MHz crystal</li>
+              <li>CY7C68013A repurposed as a DIY USBi programmer, so no proprietary tool needed</li>
             </ul>
             <div class="feat-foot">
               <span class="stack">ADAU1701 / ESP32-WROVER / TPA3116 / LDAC</span>
