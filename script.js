@@ -561,6 +561,44 @@
         setFree(true);
       }
 
+      /* ── it gets out of the way of anything clickable ────────────
+         Sampling a few points through its body is cheaper and more
+         honest than measuring every button: it asks what is actually
+         underneath it right now, wherever the page has scrolled to. */
+      function checkShy() {
+        if (buddy.hidden || !freed) return;
+
+        var stage = buddy.querySelector(".buddy-stage");
+        var r = stage ? stage.getBoundingClientRect() : null;
+        if (!r || !r.width) return;
+
+        // sample a grid over the whole body, not just near the feet: what it
+        // covers is usually up at head height, which sampling low missed
+        var points = [];
+        var cols = [0.2, 0.5, 0.8];
+        var rows = [0.2, 0.5, 0.85];
+        for (var c = 0; c < cols.length; c++) {
+          for (var q = 0; q < rows.length; q++) {
+            points.push([r.left + r.width * cols[c], r.top + r.height * rows[q]]);
+          }
+        }
+
+        var covering = false;
+
+        for (var i = 0; i < points.length && !covering; i++) {
+          var stack = document.elementsFromPoint(points[i][0], points[i][1]) || [];
+          for (var j = 0; j < stack.length; j++) {
+            var el = stack[j];
+            if (!el.closest || el.closest("#buddy")) continue;
+            if (el.closest("a, button")) { covering = true; break; }
+          }
+        }
+
+        buddy.classList.toggle("shy", covering);
+      }
+
+      setInterval(checkShy, 300);
+
       /* ── it reacts to what you are looking at ────────────────────
          A cooldown keeps it from commentating on everything, which
          would go from charming to exhausting very quickly. */

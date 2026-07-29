@@ -149,8 +149,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ico { width: 1.15em; height: 1.15em; flex: none; }
 /* Solid marks like the GitHub octocat. Relying on the path's own fill
    attribute was not enough: the inherited fill:none above still won, so
-   only fragments of the logo drew. Set it on the svg and it inherits. */
-.ico-solid { fill: currentColor; stroke: none; }
+   only fragments of the logo drew. Set it on the svg and it inherits.
+   Slightly larger than the stroked icons too, because at 1.15em the
+   octocat's tentacle falls below a pixel and only its head reads. */
+.ico-solid { fill: currentColor; stroke: none; width: 1.4em; height: 1.4em; }
 .panel-ico, .feat-ico { width: 2.6rem; height: 2.6rem; stroke-width: 1.7; }
 .idx-ico { width: 2rem; height: 2rem; stroke-width: 1.8; color: var(--hot); }
 .win-ico { width: 2.4rem; height: 2.4rem; stroke-width: 1.7; color: var(--hot); }
@@ -1125,6 +1127,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* No drawn ground for this one: it walks on the bottom edge of the window,
    so the edge of the screen is the floor. The -12px offsets the blank space
    the viewBox leaves under its feet, putting the soles exactly on the edge. */
+
+/* It is decorative and the page is not. When it wanders over a button or a
+   link it fades right back and stops taking clicks, so it can never sit on
+   top of a call to action or swallow a tap meant for one. */
+.buddy.shy { opacity: .14; pointer-events: none; }
 
 .buddy-bot {
   width: 100%;
