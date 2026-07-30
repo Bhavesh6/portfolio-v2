@@ -280,7 +280,52 @@
 
         <!-- cartoon mascot -->
         <div class="hero-bot" aria-hidden="true">
-          <svg class="bot" viewBox="0 0 420 530">
+          <!-- ═══════════════════════════════════════════════════════
+               The robot in 3D. Real boxes on preserve-3d, not a fake
+               perspective drawing, so it genuinely turns to follow the
+               cursor. CSS only: adding a WebGL runtime for one ornament
+               would cost more than the whole rest of the page.
+               ═══════════════════════════════════════════════════════ -->
+          <div class="bot3d" id="bot3d">
+            <div class="b3-rig">
+              <div class="b3-antenna"><i class="b3-bulb"></i></div>
+
+              <div class="b3-box b3-head">
+                <i class="b3-f b3-front">
+                  <!-- the same procedural face, now on a physical panel -->
+                  <canvas class="b3-screen" id="heroFace"></canvas>
+                </i>
+                <i class="b3-f b3-back"></i>
+                <i class="b3-f b3-left"></i>
+                <i class="b3-f b3-right"></i>
+                <i class="b3-f b3-top"></i>
+                <i class="b3-f b3-bottom"></i>
+              </div>
+
+              <span class="b3-ear b3-ear-l"></span>
+              <span class="b3-ear b3-ear-r"></span>
+              <span class="b3-neck"></span>
+
+              <div class="b3-box b3-body">
+                <i class="b3-f b3-front"><b class="b3-chip"></b></i>
+                <i class="b3-f b3-back"></i>
+                <i class="b3-f b3-left"></i>
+                <i class="b3-f b3-right"></i>
+                <i class="b3-f b3-top"></i>
+                <i class="b3-f b3-bottom"></i>
+              </div>
+
+              <span class="b3-limb b3-arm-l"></span>
+              <span class="b3-limb b3-arm-r"></span>
+              <span class="b3-limb b3-leg-l"></span>
+              <span class="b3-limb b3-leg-r"></span>
+            </div>
+            <span class="b3-shadow"></span>
+          </div>
+
+          <!-- kept for browsers without 3d transforms, hidden by CSS when
+               preserve-3d is supported -->
+          <svg class="bot bot-flat" viewBox="0 0 420 530">
             <g filter="url(#rough)">
               <!-- a drawn ground line, not a shadow: a dark shadow on a dark
                    page is invisible, so the floor is sketched in instead -->
@@ -317,9 +362,6 @@
               <path class="bot-trace" d="M132 420h44v-16h30" />
             </g>
           </svg>
-
-          <!-- the robot's screen, running the same face as the real build -->
-          <canvas class="bot-screen" id="heroFace"></canvas>
 
           <span class="bot-say scribble">beep.</span>
 

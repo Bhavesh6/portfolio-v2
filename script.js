@@ -96,8 +96,13 @@
   }
 
   // hero art draws on load, in the order you would actually draw it
+  // the flat robot is now only the no-3d fallback, so only draw it on if
+  // it is actually being shown. Measuring paths in a display:none tree is
+  // wasted work and getTotalLength can come back as zero.
   var bot = document.querySelector(".bot");
-  if (bot) sketchIn(bot, { delay: 260, stroke: 700, stagger: 55 });
+  if (bot && bot.getClientRects().length) {
+    sketchIn(bot, { delay: 260, stroke: 700, stagger: 55 });
+  }
 
   var heroArrow = document.querySelector(".scribble-arrow");
   if (heroArrow) sketchIn(heroArrow, { delay: 620, stroke: 480, stagger: 90 });
@@ -138,16 +143,24 @@
         var queued = false;
         var ptr = { x: 0, y: 0 };
 
+        var rig = document.querySelector(".b3-rig");
+
         var followPointer = function () {
           queued = false;
           var box = heroCanvas.getBoundingClientRect();
           if (!box.width) return;
           var dx = (ptr.x - (box.left + box.width / 2)) / (window.innerWidth / 2);
           var dy = (ptr.y - (box.top + box.height / 2)) / (window.innerHeight / 2);
-          heroFace.lookAt(
-            Math.max(-1, Math.min(1, dx)),
-            Math.max(-1, Math.min(1, dy))
-          );
+          dx = Math.max(-1, Math.min(1, dx));
+          dy = Math.max(-1, Math.min(1, dy));
+
+          heroFace.lookAt(dx, dy);
+
+          // and the whole body turns toward you, not just the eyes
+          if (rig) {
+            rig.style.setProperty("--ry", (dx * 26 - 6).toFixed(1) + "deg");
+            rig.style.setProperty("--rx", (-dy * 12 - 4).toFixed(1) + "deg");
+          }
         };
 
         window.addEventListener("pointermove", function (e) {

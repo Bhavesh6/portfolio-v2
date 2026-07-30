@@ -438,16 +438,179 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .bot-wire, .bot-part { stroke: var(--chalk); }
 .bot-trace { stroke: var(--hot); stroke-width: 3; }
 
-/* The robot's face is a canvas sitting exactly over the head's screen area,
-   running the ported face.py. The head, ears and smile stay as drawn SVG. */
-/* percentages track the taller viewBox that made room for the legs */
-.bot-screen {
+/* ═══════════════════════════════════════════════════════════════════
+   THE ROBOT IN 3D
+   Six-sided boxes on preserve-3d. Every face is a real plane, so it
+   genuinely turns rather than faking depth with a drawing, and it costs
+   nothing but CSS. Everything scales from the single unit --u.
+   ═══════════════════════════════════════════════════════════════════ */
+.bot3d {
+  --u: clamp(1px, .52vw, 1.62px);
+  --headW: calc(var(--u) * 116);
+  --headH: calc(var(--u) * 88);
+  --headD: calc(var(--u) * 82);
+  --bodyW: calc(var(--u) * 96);
+  --bodyH: calc(var(--u) * 78);
+  --bodyD: calc(var(--u) * 70);
+  --edge: rgba(242, 244, 248, .85);
+
+  position: relative;
+  width: 100%;
+  height: calc(var(--u) * 250);
+  display: grid;
+  place-items: start center;
+  perspective: calc(var(--u) * 900);
+}
+
+/* script.js writes --ry and --rx as the pointer moves */
+.b3-rig {
+  position: relative;
+  width: var(--headW);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, -6deg)) rotateY(var(--ry, -22deg));
+  transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+}
+
+.b3-box { position: relative; transform-style: preserve-3d; }
+.b3-f {
   position: absolute;
-  left: 25.5%;
-  top: 21.7%;
-  width: 49%;
-  height: 21.3%;
-  pointer-events: none;
+  inset: 0;
+  background: var(--panel);
+  border: 2px solid var(--edge);
+  border-radius: 6px;
+}
+
+/* ── head ───────────────────────────────────────────────────────── */
+.b3-head { width: var(--headW); height: var(--headH); margin-inline: auto; }
+.b3-head > .b3-front  { transform: translateZ(calc(var(--headD) / 2)); }
+.b3-head > .b3-back   { transform: rotateY(180deg) translateZ(calc(var(--headD) / 2)); }
+.b3-head > .b3-left,
+.b3-head > .b3-right  { width: var(--headD); left: calc((var(--headW) - var(--headD)) / 2); }
+.b3-head > .b3-left   { transform: rotateY(-90deg) translateZ(calc(var(--headW) / 2)); }
+.b3-head > .b3-right  { transform: rotateY(90deg) translateZ(calc(var(--headW) / 2)); }
+.b3-head > .b3-top,
+.b3-head > .b3-bottom { height: var(--headD); top: calc((var(--headH) - var(--headD)) / 2); }
+.b3-head > .b3-top    { transform: rotateX(90deg) translateZ(calc(var(--headH) / 2)); }
+.b3-head > .b3-bottom { transform: rotateX(-90deg) translateZ(calc(var(--headH) / 2)); }
+
+/* the face panel, inset like a screen in its bezel */
+.b3-screen {
+  position: absolute;
+  left: 12%;
+  top: 16%;
+  width: 76%;
+  height: 68%;
+  background: #05070c;
+  border-radius: 4px;
+}
+
+/* ── body ───────────────────────────────────────────────────────── */
+.b3-body {
+  width: var(--bodyW);
+  height: var(--bodyH);
+  margin: calc(var(--u) * 16) auto 0;
+}
+.b3-body > .b3-front  { transform: translateZ(calc(var(--bodyD) / 2)); }
+.b3-body > .b3-back   { transform: rotateY(180deg) translateZ(calc(var(--bodyD) / 2)); }
+.b3-body > .b3-left,
+.b3-body > .b3-right  { width: var(--bodyD); left: calc((var(--bodyW) - var(--bodyD)) / 2); }
+.b3-body > .b3-left   { transform: rotateY(-90deg) translateZ(calc(var(--bodyW) / 2)); }
+.b3-body > .b3-right  { transform: rotateY(90deg) translateZ(calc(var(--bodyW) / 2)); }
+.b3-body > .b3-top,
+.b3-body > .b3-bottom { height: var(--bodyD); top: calc((var(--bodyH) - var(--bodyD)) / 2); }
+.b3-body > .b3-top    { transform: rotateX(90deg) translateZ(calc(var(--bodyH) / 2)); }
+.b3-body > .b3-bottom { transform: rotateX(-90deg) translateZ(calc(var(--bodyH) / 2)); }
+
+.b3-chip {
+  position: absolute;
+  left: 26%;
+  top: 22%;
+  width: 48%;
+  height: 46%;
+  background: var(--hot-wash);
+  border: 2px solid var(--hot);
+  border-radius: 3px;
+}
+
+/* ── antenna, ears, neck, limbs ─────────────────────────────────── */
+.b3-antenna {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 2px;
+  height: calc(var(--u) * 26);
+  background: var(--edge);
+  transform: translateX(-50%);
+}
+.b3-bulb {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * -10);
+  width: calc(var(--u) * 13);
+  height: calc(var(--u) * 13);
+  margin-left: calc(var(--u) * -6.5);
+  border-radius: 50%;
+  background: var(--hot);
+  box-shadow: 0 0 calc(var(--u) * 10) var(--hot);
+  animation: blink 2.6s ease-in-out infinite;
+}
+
+.b3-ear {
+  position: absolute;
+  top: calc(var(--u) * 26);
+  width: calc(var(--u) * 9);
+  height: calc(var(--u) * 34);
+  background: var(--panel);
+  border: 2px solid var(--edge);
+  border-radius: 3px;
+}
+.b3-ear-l { left: calc(var(--u) * -9); }
+.b3-ear-r { right: calc(var(--u) * -9); }
+
+.b3-neck {
+  position: absolute;
+  left: 50%;
+  top: var(--headH);
+  width: calc(var(--u) * 26);
+  height: calc(var(--u) * 16);
+  margin-left: calc(var(--u) * -13);
+  border-left: 2px solid var(--edge);
+  border-right: 2px solid var(--edge);
+}
+
+.b3-limb { position: absolute; background: var(--panel); border: 2px solid var(--edge); border-radius: 4px; }
+/* the rig is head-width but the arms hang off the BODY, which is narrower,
+   so they are inset by half the difference rather than sat at the edge */
+.b3-arm-l, .b3-arm-r { width: calc(var(--u) * 8); height: calc(var(--u) * 46); top: calc(var(--u) * 114); }
+.b3-arm-l { left: calc(var(--u) * 2); transform: rotate(6deg); }
+.b3-arm-r { right: calc(var(--u) * 2); transform: rotate(-6deg); }
+.b3-leg-l, .b3-leg-r { width: calc(var(--u) * 10); height: calc(var(--u) * 34); top: calc(var(--u) * 182); }
+.b3-leg-l { left: calc(var(--u) * 30); }
+.b3-leg-r { right: calc(var(--u) * 30); }
+
+/* it stands on something, rather than hovering */
+.b3-shadow {
+  position: absolute;
+  bottom: calc(var(--u) * 32);
+  left: 50%;
+  width: calc(var(--u) * 120);
+  height: 3px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent,
+              rgba(242, 244, 248, .3) 18%, rgba(242, 244, 248, .3) 82%, transparent);
+}
+
+/* The robot's size comes from --u, not from its container, so it has to be
+   stepped down explicitly on smaller screens or it bursts out of the slot. */
+@media (max-width: 1024px) { .bot3d { --u: 1.28px; } }
+@media (max-width: 720px)  { .bot3d { --u: 1.02px; } }
+
+/* the flat drawing is only a fallback where preserve-3d is unsupported */
+.bot-flat { display: none; }
+@supports not (transform-style: preserve-3d) {
+  .bot3d { display: none; }
+  .bot-flat { display: block; }
 }
 
 .bot-say {
