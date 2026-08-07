@@ -1113,13 +1113,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .feat.points-open .feat-points { display: grid; }
 
 /* ── show more, on small screens only ────────────────────────────── */
-/* The full list of builds is a long scroll on a phone, so the compact
-   ones collapse to the first two. Driven by a class from script.js, so
-   without JS the whole list is simply there. */
-.index-grid.is-collapsed .idx:nth-child(n + 3) { display: none; }
+/* The full list of builds is a long scroll on a phone, so the compact ones
+   collapse to the first two THERE ONLY. The breakpoint lives here, in CSS,
+   never in JS: driving it from script.js let the collapsed state leak onto
+   desktop whenever a resize event was missed. JS only toggles .show-all. */
+.more-btn { display: none; }
+
+@media (max-width: 720px) {
+  .index-grid:not(.show-all) .idx:nth-child(n + 3) { display: none; }
+  .more-btn { display: flex; }
+}
 
 .more-btn {
-  display: flex;
   align-items: center;
   justify-content: center;
   gap: .55rem;

@@ -758,33 +758,25 @@
   var moreGrid = document.getElementById("moreBuilds");
   var moreBtn = document.getElementById("moreBuildsBtn");
 
+  /* The breakpoint is CSS's job, not this file's. Driving it from here
+     meant a missed resize event left the list collapsed on desktop, with
+     four builds invisible. All this does now is toggle .show-all. */
   if (moreGrid && moreBtn) {
-    var narrow = window.matchMedia("(max-width: 720px)");
     var hiddenCount = Math.max(0, moreGrid.children.length - 2);
+    var moreLabel = moreBtn.querySelector(".more-btn-label");
 
-    function applyCollapse(on) {
-      // never collapse once the reader has chosen to see them all
-      if (moreBtn.getAttribute("aria-expanded") === "true") return;
-      moreGrid.classList.toggle("is-collapsed", on);
-      moreBtn.hidden = !on;
+    function setMoreLabel(open) {
+      moreLabel.textContent = open ? "Show fewer" : "Show " + hiddenCount + " more builds";
     }
 
-    moreBtn.querySelector(".more-btn-label").textContent = "Show " + hiddenCount + " more builds";
-    applyCollapse(narrow.matches);
+    setMoreLabel(false);
+    moreBtn.removeAttribute("hidden");
 
     moreBtn.addEventListener("click", function () {
-      var open = moreGrid.classList.toggle("is-collapsed") === false;
+      var open = moreGrid.classList.toggle("show-all");
       moreBtn.setAttribute("aria-expanded", String(open));
-      moreBtn.querySelector(".more-btn-label").textContent =
-        open ? "Show fewer" : "Show " + hiddenCount + " more builds";
+      setMoreLabel(open);
     });
-
-    var onWidth = function () { applyCollapse(narrow.matches); };
-    if (narrow.addEventListener) narrow.addEventListener("change", onWidth);
-    else if (narrow.addListener) narrow.addListener(onWidth);
-    // belt and braces: some embedded/preview browsers miss the matchMedia
-    // change event on a programmatic resize, so watch the window too
-    window.addEventListener("resize", onWidth, { passive: true });
   }
 
   /* ── highlight the section you're in ────────────────────────────── */
