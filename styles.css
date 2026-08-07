@@ -818,6 +818,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     var(--panel);
   border-radius: var(--r-doodle-b);
 }
+/* the newest build runs the full width above the 2x2, so the grid still
+   has no empty cell and the latest thing is the first thing read */
+.feat-wide { grid-column: 1 / -1; }
+
 .feat:hover { transform: translateY(-5px); border-color: var(--hot-line); }
 .feat-lead:hover { box-shadow: 0 0 60px rgba(255, 61, 120, .16); }
 
