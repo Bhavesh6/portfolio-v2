@@ -88,13 +88,13 @@
 
         <figure class="hero-stage ticks" data-loop>
           <canvas class="cloud-canvas" id="heroCloud" aria-hidden="true"></canvas>
-          <div class="hero-oled ticks">
-            <canvas class="oled-canvas" id="heroFace" aria-label="Procedural companion robot eyes tracking cursor"></canvas>
+          <button class="hero-oled ticks" id="heroOled" type="button" aria-label="Cycle Echo Companion face expression">
+            <canvas class="oled-canvas" id="heroFace" aria-hidden="true"></canvas>
             <div class="oled-meta">
-              <span class="oled-name">Companion face port</span>
-              <span class="oled-state num" id="heroFaceState">idle</span>
+              <span class="oled-name">Echo Companion</span>
+              <span class="oled-state num" id="heroFaceState">calm</span>
             </div>
-          </div>
+          </button>
           <button class="btn btn--line btn--ctrl" type="button" data-loop-toggle>Pause</button>
         </figure>
       </div>
@@ -198,13 +198,13 @@
       <div class="container">
         <div class="work-top" data-reveal>
           <div class="sec-head">
-            <h2>Fourteen builds worth showing</h2>
-            <p class="lead">Hardware, firmware, and software backed by real bench constraints.</p>
+            <h2>Fifteen builds worth showing</h2>
+            <p class="lead">Three active builds on the bench, plus shipped firmware, robotics, and software.</p>
           </div>
 
           <div class="seg" role="tablist" aria-label="Filter projects">
-            <button type="button" role="tab" aria-selected="true" data-filter="all">All (14)</button>
-            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="featured">Featured (5)</button>
+            <button type="button" role="tab" aria-selected="true" data-filter="all">All (15)</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="featured">Featured (6)</button>
             <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="index">Hardware index (6)</button>
             <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="systems">Systems (3)</button>
           </div>
@@ -214,20 +214,83 @@
           <article class="feat feat--lead ticks" data-reveal>
             <div class="feat-head">
               <div>
-                <h3>SafetyFirst PPE Checkpoint</h3>
-                <span class="state-tag">Newest, in progress</span>
+                <h3>Echo Companion (Mojito)</h3>
+                <span class="state-tag is-live">Active build</span>
               </div>
-              <span class="stack-note">Team Mojito, FAR AWAY 2026 (with Jasbir Singh Monga, Priyal Vairagade)</span>
+              <span class="stack-note">Cozmo / Vector-style AI desk companion, running live on this page</span>
             </div>
             <p class="feat-desc">
-              Access-control gate for work sites. RFID badge tap triggers live YOLOv8 gear verification against an editable shift policy; refusals photograph automatically while grants stay unrecorded, and critical gas alerts hold the gate shut. Software verified end to end ahead of Pi, RFID, and GPS hardware integration.
+              Expressive desktop companion built in Python and PyQt6 with a 60 FPS 4-corner Bezier face engine, damped spring interpolation, EyeDart micro-saccades, faster-whisper offline wake-word listening, Kokoro neural voice, and 4D affective memory.
             </p>
             <div class="feat-foot">
-              <span class="stack">YOLOv8, Python, Raspberry Pi, Web dashboard</span>
+              <span class="stack">Python, PyQt6, faster-whisper, Kokoro TTS, SQLite</span>
+              <div class="feat-links">
+                <a class="feat-link" href="#echoFaceSection">Try live face</a>
+                <a class="feat-link" href="https://github.com/Bhavesh6/echo-companion" target="_blank" rel="noopener noreferrer">
+                  <svg class="ico" aria-hidden="true"><use href="#i-github" /></svg>
+                  Source
+                </a>
+              </div>
             </div>
           </article>
 
           <div class="feat-grid">
+            <article class="feat ticks" data-reveal>
+              <div class="feat-head">
+                <h3>ROBO Race Bot Wireless</h3>
+                <span class="state-tag is-live">Active build</span>
+              </div>
+              <p class="feat-desc">Championship 4WD invertible race bot and handheld cockpit remote on ESP32-S3, dual BTS7960 43 A drivers, and bare-metal ESP-NOW under 2 ms latency.</p>
+              <ul class="feat-points">
+                <li>4× Johnson 600 RPM motors (18.12 kg·cm) with MPU-6050 auto-invert flip remapping</li>
+                <li>Dual-core FreeRTOS telemetry: 3S cell voltages, BTS7960 current sense, and DS18B20 temps</li>
+              </ul>
+              <div class="feat-foot">
+                <span class="stack">ESP32-S3, BTS7960 drivers, ESP-NOW, MPU-6050</span>
+                <div class="feat-links">
+                  <a class="feat-link" href="https://github.com/Bhavesh6/ESP32-RoboRace-bot" target="_blank" rel="noopener noreferrer">v1 source</a>
+                  <a class="feat-link" href="https://github.com/Bhavesh6/robo-race-bot-wireless" target="_blank" rel="noopener noreferrer">
+                    <svg class="ico" aria-hidden="true"><use href="#i-github" /></svg>
+                    Source
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="feat ticks" data-reveal>
+              <div class="feat-head">
+                <h3>SigmaDSP Marshall BT Speaker</h3>
+                <span class="state-tag is-live">Active build</span>
+              </div>
+              <p class="feat-desc">Portable 4-channel Class-D Bluetooth speaker built from discrete silicon with live I2C EQ tuning and DIY USBi flashing.</p>
+              <ul class="feat-points">
+                <li>ADAU1701 master clocked at 12.288 MHz with ESP32-WROVER (LDAC, aptX, AAC)</li>
+                <li>TPA3116 and TPA3110 Class-D amps plus CY7C68013A USBi programmer</li>
+              </ul>
+              <div class="feat-foot">
+                <span class="stack">ADAU1701 SigmaDSP, ESP32-WROVER, TPA3116 Class-D, LDAC</span>
+                <a class="feat-link" href="https://github.com/Bhavesh6/SigmaDSP-Marshall-BT-Speaker" target="_blank" rel="noopener noreferrer">
+                  <svg class="ico" aria-hidden="true"><use href="#i-github" /></svg>
+                  Design doc
+                </a>
+              </div>
+            </article>
+
+            <article class="feat ticks" data-reveal>
+              <div class="feat-head">
+                <h3>SafetyFirst PPE Checkpoint</h3>
+                <span class="state-tag">Team project</span>
+              </div>
+              <p class="feat-desc">Site access-control gate where RFID badge tap triggers live YOLOv8 gear checks against an editable shift policy; critical gas alerts hold the gate shut.</p>
+              <ul class="feat-points">
+                <li>Refusals photograph automatically while grants stay unrecorded for privacy</li>
+                <li>Verified end to end in software ahead of Pi, RFID, and GPS integration</li>
+              </ul>
+              <div class="feat-foot">
+                <span class="stack">YOLOv8, Python, Raspberry Pi, Team Mojito</span>
+              </div>
+            </article>
+
             <article class="feat ticks" data-reveal>
               <div class="feat-head">
                 <h3>Smart Aquarium Controller</h3>
@@ -249,25 +312,6 @@
 
             <article class="feat ticks" data-reveal>
               <div class="feat-head">
-                <h3>ESP32 Race Robot</h3>
-                <span class="state-tag">Firmware in progress</span>
-              </div>
-              <p class="feat-desc">Tank-drive competition robot over a dual-ESP32 ESP-NOW link with live current and battery telemetry returned to the remote.</p>
-              <ul class="feat-points">
-                <li>2× BTS7960 43 A drivers paired with 4× Johnson 600 RPM motors</li>
-                <li>INA226 25 A shunt OLED telemetry plus NVS per-side motor trim</li>
-              </ul>
-              <div class="feat-foot">
-                <span class="stack">ESP32 ×2, BTS7960, INA226, 3S LiPo</span>
-                <a class="feat-link" href="https://github.com/Bhavesh6/ESP32-RoboRace-bot" target="_blank" rel="noopener noreferrer">
-                  <svg class="ico" aria-hidden="true"><use href="#i-github" /></svg>
-                  Source
-                </a>
-              </div>
-            </article>
-
-            <article class="feat ticks" data-reveal>
-              <div class="feat-head">
                 <h3>RainMaker Smart Switch System</h3>
                 <span class="state-tag is-live">Live in 5 rooms</span>
               </div>
@@ -281,25 +325,6 @@
                 <a class="feat-link" href="https://github.com/Bhavesh6/esp-rainmaker-smart-switches" target="_blank" rel="noopener noreferrer">
                   <svg class="ico" aria-hidden="true"><use href="#i-github" /></svg>
                   Source
-                </a>
-              </div>
-            </article>
-
-            <article class="feat ticks" data-reveal>
-              <div class="feat-head">
-                <h3>SigmaDSP Marshall BT Speaker</h3>
-                <span class="state-tag">Design phase</span>
-              </div>
-              <p class="feat-desc">Portable 4-channel Class-D Bluetooth speaker built from discrete silicon with live I2C EQ tuning and DIY USBi flashing.</p>
-              <ul class="feat-points">
-                <li>ADAU1701 master clocked at 12.288 MHz with ESP32-WROVER LDAC</li>
-                <li>TPA3116 and TPA3110 amps plus CY7C68013A USBi programmer</li>
-              </ul>
-              <div class="feat-foot">
-                <span class="stack">ADAU1701 SigmaDSP, ESP32-WROVER, TPA3116 Class-D, LDAC</span>
-                <a class="feat-link" href="https://github.com/Bhavesh6/SigmaDSP-Marshall-BT-Speaker" target="_blank" rel="noopener noreferrer">
-                  <svg class="ico" aria-hidden="true"><use href="#i-github" /></svg>
-                  Design doc
                 </a>
               </div>
             </article>
@@ -359,25 +384,35 @@
               <span class="stack">Astro, GSAP, Sharp, Netlify</span>
             </article>
 
-            <article class="sys-row sys-row--demo" data-reveal>
+            <article class="sys-row sys-row--demo" id="echoFaceSection" data-reveal>
               <div class="sys-main">
-                <h4>Companion robot face</h4>
-                <span class="state-tag">In progress</span>
-                <p>Browser port of <code>face.py</code> from an elder-care robot. Procedural eyelids interpolate between presets every frame with zero sprite assets.</p>
-                <span class="stack">Python, pygame, Canvas 2D</span>
+                <h4>Echo Companion face engine</h4>
+                <span class="state-tag is-live">Live port</span>
+                <p>Browser port of <code>echo_core/face_rig.py</code> from Echo Companion. Damped spring physics, 4-corner Bezier eyes, curved eyelids, EyeDart micro-saccades, and single-eye winks rendered at 60 FPS.</p>
+                <span class="stack">Python, face_rig.py, Canvas 2D</span>
               </div>
 
               <div class="demo ticks">
                 <div class="demo-screen">
-                  <canvas id="demoFace" aria-label="Interactive companion robot face expression tester"></canvas>
+                  <canvas id="demoFace" aria-label="Interactive Echo Companion face expression tester"></canvas>
                 </div>
-                <div class="demo-controls" role="group" aria-label="Robot face expression">
-                  <button type="button" class="demo-btn is-on" aria-pressed="true" data-face="idle">idle</button>
+                <div class="demo-controls" role="group" aria-label="Echo Companion expressions">
+                  <button type="button" class="demo-btn is-on" aria-pressed="true" data-face="calm">calm</button>
                   <button type="button" class="demo-btn" aria-pressed="false" data-face="happy">happy</button>
-                  <button type="button" class="demo-btn" aria-pressed="false" data-face="sad">sad</button>
-                  <button type="button" class="demo-btn" aria-pressed="false" data-face="thinking">thinking</button>
-                  <button type="button" class="demo-btn" aria-pressed="false" data-face="listening">listening</button>
+                  <button type="button" class="demo-btn" aria-pressed="false" data-face="glee">glee</button>
+                  <button type="button" class="demo-btn" aria-pressed="false" data-face="curious">curious</button>
+                  <button type="button" class="demo-btn" aria-pressed="false" data-face="focused">focused</button>
+                  <button type="button" class="demo-btn" aria-pressed="false" data-face="skeptic">skeptic</button>
+                  <button type="button" class="demo-btn" aria-pressed="false" data-face="surprised">surprised</button>
+                  <button type="button" class="demo-btn" aria-pressed="false" data-face="awe">awe</button>
+                  <button type="button" class="demo-btn" aria-pressed="false" data-face="worried">worried</button>
                   <button type="button" class="demo-btn" aria-pressed="false" data-face="speaking">speaking</button>
+                  <button type="button" class="demo-btn" aria-pressed="false" data-face="sleepy">sleepy</button>
+                  <button type="button" class="demo-btn" aria-pressed="false" data-face="angry">angry</button>
+                </div>
+                <div class="demo-actions">
+                  <button type="button" class="btn btn--line btn--nav" id="demoBlink">Blink</button>
+                  <button type="button" class="btn btn--line btn--nav" id="demoWink">Wink</button>
                 </div>
               </div>
             </article>

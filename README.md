@@ -12,17 +12,13 @@ Open `index.html` and it runs.
 |---|---|
 | `index.html` | Single-page markup and icon sprite |
 | `tokens.css`, `base.css`, `styles.css` | Design tokens, base rules, layout, and Vantage instrumentation styles |
-| `face.js` | The robot's face, ported from the companion robot project (see below) |
+| `face.js` | Browser port of `echo_core/face_rig.py` from Echo Companion (`Bhavesh6/echo-companion`) |
 | `script.js` | Navigation, point-cloud stage, project filter tabs, and interactive face bindings |
 | `og-source.svg`, `favicon.svg` | Sources the social card and icons are rendered from |
 
 ## The robot is a real port
 
-The face is not a drawing. It is a browser port of `face.py` from my elder-care
-companion robot: the same expression presets, the same blink and glance timings,
-and the same eyelid-curve maths. Each eye is drawn every frame from a handful of
-numbers, and an emotion is those numbers interpolated toward a preset, which is
-why expressions never pop mid-transition.
+The face is not a drawing. It is a browser port of `echo_core/face_rig.py` from [echo-companion](https://github.com/Bhavesh6/echo-companion): 4-corner cubic Bezier eyes, curved eyelids, damped spring interpolation, `EyeDart` micro-saccades, smoothstep blinking and winking, and procedural mouth curves.
 
 Design lineage: [pycozmo](https://github.com/zayfod/pycozmo), the
 [Cozmo SDK](https://github.com/anki/cozmo-python-sdk),

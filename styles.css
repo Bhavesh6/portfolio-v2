@@ -332,8 +332,21 @@
   z-index: var(--z-raised);
   width: 240px;
   padding: var(--space-md);
+  border: 0;
+  text-align: left;
+  color: var(--color-ink);
   background: var(--color-scrim);
   backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.hero-oled:hover {
+  background: var(--color-paper-2);
+}
+
+.hero-oled:active {
+  transform: translateY(1px);
 }
 
 .oled-canvas {
@@ -681,6 +694,13 @@ html:not(.js) [data-loop-toggle] {
   gap: var(--space-sm);
 }
 
+.feat-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+}
+
 .feat-link,
 .idx-link {
   display: inline-flex;
@@ -803,6 +823,13 @@ html:not(.js) [data-loop-toggle] {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-xs);
+}
+
+.demo-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
 }
 
 .demo-btn {

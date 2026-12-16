@@ -7,6 +7,7 @@
   var hasIO = "IntersectionObserver" in window;
   var rootStyles = getComputedStyle(document.documentElement);
   var accentColor = rootStyles.getPropertyValue("--color-accent").trim() || "oklch(89% 0.19 126)";
+  var highlightColor = rootStyles.getPropertyValue("--color-ink").trim() || "oklch(95% 0.006 230)";
   var pointLo = rootStyles.getPropertyValue("--point-lo").trim() || "oklch(42% 0.04 245)";
   var pointMid = rootStyles.getPropertyValue("--point-mid").trim() || "oklch(70% 0.04 232)";
   var pointHi = rootStyles.getPropertyValue("--point-hi").trim() || "oklch(96% 0.02 215)";
@@ -54,9 +55,22 @@
 
   if (window.RobotFace) {
     var heroCanvas = document.getElementById("heroFace");
+    var heroOled = document.getElementById("heroOled");
+    var heroCycle = ["calm", "curious", "glee", "skeptic", "focused", "surprised"];
+    var heroIdx = 0;
+
     if (heroCanvas) {
-      heroFace = new RobotFace(heroCanvas, { color: accentColor, reduced: reduced });
+      heroFace = new RobotFace(heroCanvas, { color: accentColor, highlightColor: highlightColor, initial: "calm", reduced: reduced });
       heroFace.start();
+
+      if (heroOled) {
+        heroOled.addEventListener("click", function () {
+          heroIdx = (heroIdx + 1) % heroCycle.length;
+          setHeroFaceState(heroCycle[heroIdx]);
+          if (heroIdx % 2 === 1) heroFace.wink("left");
+          else heroFace.blink();
+        });
+      }
 
       if (hasIO && !reduced) {
         new IntersectionObserver(function (entries) {
@@ -95,7 +109,7 @@
     /* ── Interactive demo RobotFace ────────────────────────────────── */
     var demoCanvas = document.getElementById("demoFace");
     if (demoCanvas) {
-      var demoFace = new RobotFace(demoCanvas, { color: accentColor, reduced: reduced });
+      var demoFace = new RobotFace(demoCanvas, { color: accentColor, highlightColor: highlightColor, initial: "calm", reduced: reduced });
       demoFace.start();
 
       if (hasIO && !reduced) {
@@ -118,6 +132,22 @@
           setHeroFaceState(btn.dataset.face);
         });
       });
+
+      var demoBlink = document.getElementById("demoBlink");
+      var demoWink = document.getElementById("demoWink");
+      if (demoBlink) demoBlink.addEventListener("click", function () { demoFace.blink(); });
+      if (demoWink) demoWink.addEventListener("click", function () { demoFace.wink("left"); });
+
+      if (finePointer && !reduced) {
+        demoCanvas.addEventListener("pointermove", function (e) {
+          var box = demoCanvas.getBoundingClientRect();
+          if (!box.width || !box.height) return;
+          var dx = ((e.clientX - box.left) / box.width - 0.5) * 2;
+          var dy = ((e.clientY - box.top) / box.height - 0.5) * 2;
+          demoFace.lookAt(dx, dy);
+        }, { passive: true });
+        demoCanvas.addEventListener("pointerleave", function () { demoFace.lookAt(null); });
+      }
 
       window.addEventListener("resize", function () {
         demoFace.resize();
