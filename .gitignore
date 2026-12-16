@@ -6,3 +6,8 @@ Thumbs.db
 desktop.ini
 .DS_Store
 .vscode/
+
+# Local design & tracking artifacts
+.hallmark/
+.unslop-anything/
+portfolio-web.md

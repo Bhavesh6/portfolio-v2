@@ -1,7 +1,7 @@
 # Portfolio — Bhavesh Waghmare
 
 Personal site for an embedded systems and robotics engineer.
-Live at **https://bhavesh6.github.io/portfolio/**
+Live at **https://bhavesh6.github.io/portfolio-v2/**
 
 Plain HTML, CSS and JavaScript. No framework, no build step, no dependencies.
 Open `index.html` and it runs.
@@ -10,10 +10,10 @@ Open `index.html` and it runs.
 
 | File | What it does |
 |---|---|
-| `index.html` | The whole page, plus an inline SVG sprite for every hand-drawn mark |
-| `styles.css` | Design system, layout and all animation |
+| `index.html` | Single-page markup and icon sprite |
+| `tokens.css`, `base.css`, `styles.css` | Design tokens, base rules, layout, and Vantage instrumentation styles |
 | `face.js` | The robot's face, ported from the companion robot project (see below) |
-| `script.js` | Navigation, scroll reveals, and the robot that wanders the page |
+| `script.js` | Navigation, point-cloud stage, project filter tabs, and interactive face bindings |
 | `og-source.svg`, `favicon.svg` | Sources the social card and icons are rendered from |
 
 ## The robot is a real port

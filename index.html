@@ -4,15 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bhavesh Waghmare | Embedded Systems &amp; Robotics Engineer</title>
-  <meta name="description" content="Bhavesh Waghmare builds offline-first embedded systems: ESP32 firmware, robotics electronics, IoT controllers and edge vision. Lead Technician, R&amp;D Club, Sipna College." />
+  <meta name="description" content="Bhavesh Waghmare builds offline-first embedded systems: ESP32 firmware, robotics electronics, IoT controllers, and edge vision. Lead Technician, R&amp;D Club, Sipna College." />
   <meta name="author" content="Bhavesh Waghmare" />
-  <meta name="theme-color" content="#070a10" />
+  <meta name="theme-color" content="#0d131a" />
   <meta property="og:title" content="Bhavesh Waghmare | Embedded Systems &amp; Robotics Engineer" />
   <meta property="og:description" content="Hardware that keeps working when the internet does not. ESP32, robotics, offline-first IoT." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://bhavesh6.github.io/portfolio/" />
-  <!-- absolute, because several link scrapers will not resolve a relative one -->
-  <meta property="og:image" content="https://bhavesh6.github.io/portfolio/og-image.png" />
+  <meta property="og:url" content="https://bhavesh6.github.io/portfolio-v2/" />
+  <meta property="og:image" content="https://bhavesh6.github.io/portfolio-v2/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -23,913 +22,482 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Kalam:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@200..500,0,0..100&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
-
-  <!-- scroll reveals start hidden, so without JS they must start shown -->
-  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+  <script>document.documentElement.classList.add('js');</script>
 </head>
-
 <body>
-  <a href="#main" class="skip-link">Skip to content</a>
+  <a href="#main" class="skip">Skip to content</a>
 
-  <!-- ═══════════════════════════════════════════════════════════════
-       DOODLE SPRITE
-       Hand-drawn marks, drawn by hand on purpose: the brief is a
-       sketchbook. The `rough` filter adds the pencil wobble so the
-       paths themselves can stay readable.
-       ═══════════════════════════════════════════════════════════════ -->
   <svg class="sprite" aria-hidden="true" focusable="false">
-    <defs>
-      <filter id="rough" x="-12%" y="-12%" width="124%" height="124%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="3" seed="7" result="n" />
-        <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-      <filter id="rough-lite" x="-12%" y="-12%" width="124%" height="124%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="n" />
-        <feDisplacementMap in="SourceGraphic" in2="n" scale="1.3" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-    </defs>
-
-    <!-- project glyphs, 32x32 grid -->
-    <symbol id="d-fish" viewBox="0 0 32 32">
-      <path d="M4 16c3-6 9-8 14-4 2 1.6 3.4 3 4 4-.6 1-2 2.4-4 4-5 4-11 2-14-4z" />
-      <path d="M22 16l6-5v10l-6-5z" />
-      <circle cx="11" cy="14.4" r="1.4" fill="currentColor" stroke="none" />
-      <path d="M6 22c2 2 5 2.6 7 2" />
-    </symbol>
-    <symbol id="d-switch" viewBox="0 0 32 32">
-      <path d="M8 5h16a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z" />
-      <path d="M12 12h8v8h-8z" />
-      <path d="M16 3v2M16 27v2" />
-    </symbol>
-    <symbol id="d-car" viewBox="0 0 32 32">
-      <path d="M3 20c1-4 4-5 6-5h5l4-4h5l2 4h3c1 0 2 1 2 2v3z" />
-      <circle cx="9" cy="23" r="3.2" />
-      <circle cx="23" cy="23" r="3.2" />
-      <path d="M18 11l-1 4" />
-    </symbol>
-    <symbol id="d-pin" viewBox="0 0 32 32">
-      <path d="M16 3c5 0 9 4 9 9 0 6.5-9 17-9 17S7 18.5 7 12c0-5 4-9 9-9z" />
-      <circle cx="16" cy="12" r="3.6" />
-    </symbol>
-    <symbol id="d-drop" viewBox="0 0 32 32">
-      <path d="M16 3s-9 10.5-9 15.5A9 9 0 0 0 25 18.5C25 13.5 16 3 16 3z" />
-      <path d="M12 19c0 3 1.8 4.6 4 5" />
-    </symbol>
-    <symbol id="d-traffic" viewBox="0 0 32 32">
-      <path d="M11 4h10a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
-      <circle cx="16" cy="10" r="2.6" />
-      <circle cx="16" cy="16" r="2.6" />
-      <circle cx="16" cy="22" r="2.6" />
-      <path d="M9 10H5M27 10h-4" />
-    </symbol>
-    <symbol id="d-cam" viewBox="0 0 32 32">
-      <path d="M4 9h6l2-3h8l2 3h6a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2z" />
-      <circle cx="16" cy="17" r="5.4" />
-      <circle cx="16" cy="17" r="1.6" fill="currentColor" stroke="none" />
-    </symbol>
-    <symbol id="d-house" viewBox="0 0 32 32">
-      <path d="M4 15L16 5l12 10" />
-      <path d="M7 14v12h18V14" />
-      <path d="M13 26v-7h6v7" />
-    </symbol>
-    <symbol id="d-vote" viewBox="0 0 32 32">
-      <path d="M4 17h24v10H4z" />
-      <path d="M10 17l3-11h6l3 11" />
-      <path d="M13 12h6" />
-    </symbol>
-
-    <!-- props the little robot picks up while it wanders -->
-    <symbol id="p-zzz" viewBox="0 0 32 32">
-      <path d="M4 6h10L4 18h10" />
-      <path d="M17 2h8l-8 9h8" />
-    </symbol>
-    <symbol id="p-spark" viewBox="0 0 32 32">
-      <path d="M16 2v9M16 21v9M2 16h9M21 16h9M6 6l6 6M20 20l6 6M26 6l-6 6M12 20l-6 6" />
-    </symbol>
-    <symbol id="p-wrench" viewBox="0 0 32 32">
-      <path d="M22 4a8 8 0 0 0-7.4 11L4 25.6 6.4 28 17 17.4A8 8 0 1 0 22 4z" />
-      <circle cx="22" cy="12" r="3" />
-    </symbol>
-    <symbol id="p-heart" viewBox="0 0 32 32">
-      <path d="M16 27S4 19.5 4 11.5A6.5 6.5 0 0 1 16 8a6.5 6.5 0 0 1 12 3.5C28 19.5 16 27 16 27z" />
-    </symbol>
-    <symbol id="p-bulb" viewBox="0 0 32 32">
-      <path d="M16 3a9 9 0 0 0-5 16.5V23h10v-3.5A9 9 0 0 0 16 3z" />
-      <path d="M12 26h8M13 29h6" />
-    </symbol>
-
-    <!-- software / systems glyphs -->
-    <symbol id="d-window" viewBox="0 0 32 32">
-      <path d="M4 6h24a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" />
-      <path d="M2 12h28" />
-      <path d="M7 17h8v6H7z" />
-      <path d="M19 17h6M19 21h6" />
-    </symbol>
-    <symbol id="d-face" viewBox="0 0 32 32">
-      <path d="M4 6h24a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" />
-      <path d="M9 12h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2z" />
-      <path d="M20 12h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2z" />
-    </symbol>
-    <symbol id="d-dock" viewBox="0 0 32 32">
-      <path d="M11 3h10a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
-      <path d="M13 8h6M13 13h6M13 18h3" />
-      <path d="M4 24v3M28 24v3" />
-    </symbol>
-
-    <!-- expertise glyphs -->
-    <symbol id="d-speaker" viewBox="0 0 32 32">
-      <path d="M8 3h16a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
-      <circle cx="16" cy="20" r="5.5" />
-      <circle cx="16" cy="9" r="2.6" />
-    </symbol>
-    <symbol id="d-chip" viewBox="0 0 32 32">
-      <path d="M9 9h14v14H9z" />
-      <path d="M13 13h6v6h-6z" />
-      <path d="M13 9V5M19 9V5M13 27v-4M19 27v-4M9 13H5M9 19H5M27 13h-4M27 19h-4" />
-    </symbol>
-    <symbol id="d-wifi-off" viewBox="0 0 32 32">
-      <path d="M6 13c6-5 14-5 20 0" />
-      <path d="M10 18c4-3 8-3 12 0" />
-      <circle cx="16" cy="24" r="1.8" fill="currentColor" stroke="none" />
-      <path d="M5 5l22 22" />
-    </symbol>
-    <symbol id="d-gear" viewBox="0 0 32 32">
-      <circle cx="16" cy="16" r="5.5" />
-      <path d="M16 3v4M16 25v4M29 16h-4M7 16H3M25 7l-3 3M10 22l-3 3M25 25l-3-3M10 10L7 7" />
-    </symbol>
-    <symbol id="d-eye" viewBox="0 0 32 32">
-      <path d="M2 16s5-8 14-8 14 8 14 8-5 8-14 8S2 16 2 16z" />
-      <circle cx="16" cy="16" r="4.4" />
-    </symbol>
-
-    <!-- the mascot again, outline only, for the section watermarks -->
-    <symbol id="d-bot-mark" viewBox="0 0 420 470">
-      <path d="M211 96c-6-20 12-26 6-44" />
-      <circle cx="216" cy="44" r="12" />
-      <path d="M104 96h212c9 0 16 7 16 16v150c0 9-7 16-16 16H104c-9 0-16-7-16-16V112c0-9 7-16 16-16z" />
-      <path d="M72 158h16v56H72zM332 158h16v56h-16z" />
-      <circle cx="163" cy="172" r="33" />
-      <circle cx="257" cy="172" r="33" />
-      <circle cx="171" cy="178" r="13" />
-      <circle cx="265" cy="178" r="13" />
-      <path d="M186 278v26M234 278v26" />
-      <path d="M122 304h176c8 0 14 6 14 14v106c0 8-6 14-14 14H122c-8 0-14-6-14-14V318c0-8 6-14 14-14z" />
-      <path d="M172 340h76v58h-76z" />
-      <path d="M186 340v-12M210 340v-12M234 340v-12M186 398v12M210 398v12M234 398v12M172 356h-12M172 380h-12M248 356h12M248 380h12" />
-      <path d="M108 344c-28 6-40 26-36 52M312 344c28 6 40 26 36 52" />
-    </symbol>
-
-    <!-- ui glyphs -->
-    <!-- this one is a solid mark, not an outline: stroking it renders the
-         octocat as a tangle of lines instead of the logo -->
-    <symbol id="d-github" viewBox="0 0 24 24">
+    <symbol id="i-github" viewBox="0 0 24 24">
       <path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
     </symbol>
-    <symbol id="d-arrow" viewBox="0 0 32 32">
-      <path d="M5 16h21" />
-      <path d="M19 9l7 7-7 7" />
-    </symbol>
-    <symbol id="d-mail" viewBox="0 0 32 32">
-      <path d="M4 7h24v18H4z" />
-      <path d="M4 8l12 9 12-9" />
-    </symbol>
-    <symbol id="d-medal" viewBox="0 0 32 32">
-      <circle cx="16" cy="20" r="7.5" />
-      <path d="M11 13L7 3h6l3 7M21 13l4-10h-6l-3 7" />
-      <path d="M16 17l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" />
-    </symbol>
-    <symbol id="d-flag" viewBox="0 0 32 32">
-      <path d="M8 29V4" />
-      <path d="M8 5h16l-3 5 3 5H8" />
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.75" />
+      <path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
     </symbol>
   </svg>
 
-  <!-- ═══════════════════════════════════════════════════════════════
-       NAV
-       ═══════════════════════════════════════════════════════════════ -->
   <header class="nav" id="nav">
-    <div class="nav-pill">
-      <a href="#top" class="brand" aria-label="Bhavesh Waghmare, home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 44 44"><g filter="url(#rough-lite)">
-            <path d="M6 12c6-4 14-5 20-3 8 3 12 9 11 17-1 7-7 11-15 11C13 37 6 31 6 22z" />
-            <circle cx="17" cy="19" r="2.6" fill="currentColor" stroke="none" />
-            <circle cx="28" cy="19" r="2.6" fill="currentColor" stroke="none" />
-            <path d="M17 27c3 2.6 8 2.6 11 0" />
-            <path d="M22 9V3" /><circle cx="22" cy="2.5" r="2" fill="currentColor" stroke="none" />
-          </g></svg>
-        </span>
-        <span class="brand-word">Bhavesh<span class="brand-dot">.</span></span>
-      </a>
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Bhavesh Waghmare, home">Bhavesh Waghmare</a>
 
       <nav class="nav-links" id="navLinks" aria-label="Sections">
         <a href="#about">About</a>
-        <a href="#build">What I build</a>
+        <a href="#build">Capabilities</a>
         <a href="#work">Work</a>
         <a href="#wins">Wins</a>
         <a href="#contact">Contact</a>
       </nav>
 
-      <a href="#contact" class="btn btn-sm btn-primary nav-cta">Get in touch</a>
+      <a href="#contact" class="btn btn--line btn--nav">Get in touch</a>
 
-      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
   <main id="main">
-    <!-- ═══════════════════════════════════════════════════════════════
-         HERO  -  asymmetric split
-         ═══════════════════════════════════════════════════════════════ -->
+    <!-- Hero (Stage) -->
     <section class="hero" id="top">
-      <div class="shell hero-grid">
+      <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="scribble hero-hi">
-            hi, I'm Bhavesh
-            <svg class="scribble-arrow" viewBox="0 0 90 46" aria-hidden="true"><g filter="url(#rough-lite)">
-              <path d="M4 8c22 2 42 12 58 30" />
-              <path d="M50 40l14 2-3-13" />
-            </g></svg>
-          </p>
-
-          <h1 class="hero-title">
-            I build hardware that works<br />
-            <span class="mark">when the internet doesn't<svg class="mark-line" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10c60-7 140-9 294-4" filter="url(#rough-lite)"/></svg></span>
-          </h1>
-
-          <p class="hero-sub">
-            Embedded systems, robotics and IoT. ESP32 firmware, motor drivers and boards
-            I can actually repair in the field.
-          </p>
-
+          <h1>Hardware that works offline.</h1>
+          <p class="lead">Embedded systems, robotics, and ESP32 firmware built for field repair.</p>
           <div class="hero-cta">
-            <a href="#work" class="btn btn-primary">
-              See the builds
-              <svg class="ico" aria-hidden="true"><use href="#d-arrow"/></svg>
-            </a>
-            <a href="https://github.com/Bhavesh6" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-              <svg class="ico ico-solid" aria-hidden="true"><use href="#d-github"/></svg>
+            <a href="#work" class="btn">See the builds</a>
+            <a href="https://github.com/Bhavesh6" target="_blank" rel="noopener noreferrer" class="btn btn--line">
+              <svg class="ico" aria-hidden="true"><use href="#i-github" /></svg>
               GitHub
             </a>
           </div>
-        </div>
-
-        <!-- cartoon mascot -->
-        <div class="hero-bot" aria-hidden="true">
-          <!-- ═══════════════════════════════════════════════════════
-               The robot in 3D. Real boxes on preserve-3d, not a fake
-               perspective drawing, so it genuinely turns to follow the
-               cursor. CSS only: adding a WebGL runtime for one ornament
-               would cost more than the whole rest of the page.
-               ═══════════════════════════════════════════════════════ -->
-          <div class="bot3d" id="bot3d">
-            <div class="b3-rig">
-              <div class="b3-antenna"><i class="b3-bulb"></i></div>
-
-              <div class="b3-box b3-head">
-                <i class="b3-f b3-front">
-                  <!-- the same procedural face, now on a physical panel -->
-                  <canvas class="b3-screen" id="heroFace"></canvas>
-                </i>
-                <i class="b3-f b3-back"></i>
-                <i class="b3-f b3-left"></i>
-                <i class="b3-f b3-right"></i>
-                <i class="b3-f b3-top"></i>
-                <i class="b3-f b3-bottom"></i>
-              </div>
-
-              <span class="b3-ear b3-ear-l"></span>
-              <span class="b3-ear b3-ear-r"></span>
-              <span class="b3-neck"></span>
-
-              <div class="b3-box b3-body">
-                <i class="b3-f b3-front"><b class="b3-chip"></b></i>
-                <i class="b3-f b3-back"></i>
-                <i class="b3-f b3-left"></i>
-                <i class="b3-f b3-right"></i>
-                <i class="b3-f b3-top"></i>
-                <i class="b3-f b3-bottom"></i>
-              </div>
-
-              <span class="b3-limb b3-arm-l"></span>
-              <span class="b3-limb b3-arm-r"></span>
-              <span class="b3-limb b3-leg-l"></span>
-              <span class="b3-limb b3-leg-r"></span>
+          <dl class="hero-readout">
+            <div>
+              <dt>Role</dt>
+              <dd>Lead Technician, R&amp;D Club</dd>
             </div>
-            <span class="b3-shadow"></span>
-          </div>
-
-          <!-- kept for browsers without 3d transforms, hidden by CSS when
-               preserve-3d is supported -->
-          <svg class="bot bot-flat" viewBox="0 0 420 530">
-            <g filter="url(#rough)">
-              <!-- a drawn ground line, not a shadow: a dark shadow on a dark
-                   page is invisible, so the floor is sketched in instead -->
-              <path class="bot-ground" d="M96 496c76-5 152-5 228 0" />
-              <!-- antenna -->
-              <path class="bot-wire" d="M211 96c-6-20 12-26 6-44" />
-              <circle class="bot-bulb" cx="216" cy="44" r="12" />
-              <!-- head -->
-              <path class="bot-head" d="M104 96h212c9 0 16 7 16 16v150c0 9-7 16-16 16H104c-9 0-16-7-16-16V112c0-9 7-16 16-16z" />
-              <!-- ears -->
-              <path class="bot-part" d="M72 158h16v56H72zM332 158h16v56h-16z" />
-              <!-- Static eyes in the robot's idle pose. The canvas overlay
-                   takes over and hides these once the face script runs, so
-                   the robot is never left blank if it does not. -->
-              <g class="bot-eyes-fallback">
-                <rect x="142" y="141" width="53" height="60" rx="22" />
-                <rect x="225" y="141" width="53" height="60" rx="22" />
-              </g>
-              <!-- no mouth: the eyes carry the whole expression, as on Cozmo,
-                   and it keeps this robot identical to the one that roams -->
-              <!-- neck -->
-              <path class="bot-part" d="M186 278v26M234 278v26" />
-              <!-- body board -->
-              <path class="bot-body" d="M122 304h176c8 0 14 6 14 14v106c0 8-6 14-14 14H122c-8 0-14-6-14-14V318c0-8 6-14 14-14z" />
-              <!-- chip -->
-              <path class="bot-chip" d="M172 340h76v58h-76z" />
-              <path class="bot-part" d="M186 340v-12M210 340v-12M234 340v-12M186 398v12M210 398v12M234 398v12M172 356h-12M172 380h-12M248 356h12M248 380h12" />
-              <!-- arms -->
-              <path class="bot-part" d="M108 344c-28 6-40 26-36 52M312 344c28 6 40 26 36 52" />
-              <!-- legs, so it can get up and follow you later -->
-              <path class="bot-part" d="M168 434v48M146 486h44" />
-              <path class="bot-part" d="M252 434v48M230 486h44" />
-              <!-- trace on body -->
-              <path class="bot-trace" d="M132 420h44v-16h30" />
-            </g>
-          </svg>
-
-          <span class="bot-say scribble">beep.</span>
-
-          <svg class="bot-spark spark-a" viewBox="0 0 40 40"><g filter="url(#rough-lite)"><path d="M20 4v32M4 20h32M8 8l24 24M32 8L8 32"/></g></svg>
-          <svg class="bot-spark spark-b" viewBox="0 0 40 40"><g filter="url(#rough-lite)"><path d="M20 6v28M6 20h28"/></g></svg>
+            <div>
+              <dt>Base</dt>
+              <dd>Amravati, India</dd>
+            </div>
+          </dl>
         </div>
+
+        <figure class="hero-stage ticks" data-loop>
+          <canvas class="cloud-canvas" id="heroCloud" aria-hidden="true"></canvas>
+          <div class="hero-oled ticks">
+            <canvas class="oled-canvas" id="heroFace" aria-label="Procedural companion robot eyes tracking cursor"></canvas>
+            <div class="oled-meta">
+              <span class="oled-name">Companion face port</span>
+              <span class="oled-state num" id="heroFaceState">idle</span>
+            </div>
+          </div>
+          <button class="btn btn--line btn--ctrl" type="button" data-loop-toggle>Pause</button>
+        </figure>
       </div>
     </section>
 
-    <!-- ═══════════════════════════════════════════════════════════════
-         MARQUEE  (the one marquee on this page)
-         ═══════════════════════════════════════════════════════════════ -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>ESP32</span><b></b><span>ESP-NOW</span><b></b><span>Robotics</span><b></b><span>CAN Bus</span><b></b><span>PCB Design</span><b></b><span>OpenCV</span><b></b><span>Offline First</span><b></b><span>Embedded C++</span><b></b>
-        <span>ESP32</span><b></b><span>ESP-NOW</span><b></b><span>Robotics</span><b></b><span>CAN Bus</span><b></b><span>PCB Design</span><b></b><span>OpenCV</span><b></b><span>Offline First</span><b></b><span>Embedded C++</span><b></b>
-      </div>
-    </div>
+    <!-- About (Split + Real Figures) -->
+    <section class="sec sec--band sec--tight" id="about">
+      <div class="container">
+        <div class="about-split">
+          <div class="sec-head" data-reveal>
+            <h2>R&amp;D first, soldering iron second.</h2>
+          </div>
 
-    <!-- ═══════════════════════════════════════════════════════════════
-         ABOUT  -  split prose + sticky notes
-         ═══════════════════════════════════════════════════════════════ -->
-    <section class="sec" id="about">
-      <svg class="watermark watermark-right" aria-hidden="true"><use href="#d-bot-mark"/></svg>
-      <div class="shell about-grid">
-        <div class="about-copy reveal">
-          <h2 class="h2">R&amp;D first,<br />soldering iron second.</h2>
-          <p>
-            I'm an <strong>Electronics &amp; Telecommunication</strong> diploma graduate from
-            Government Polytechnic Amravati, and <strong>Lead Technician of the R&amp;D Club</strong>
-            at Sipna College of Engineering and Technology.
-          </p>
-          <p>
-            My process starts with the problem, not the parts list. Understand it, compare the
-            approaches, prove the concept, then move into hardware. Even when a project already
-            exists, I ask what I can do differently so the finished build earns its place.
-          </p>
-          <p>
-            I use AI tools as engineering assistants, for research, debugging, documentation and
-            a fair amount of the code. I say so plainly because the interesting part was never
-            typing it out. I verify the output, make the engineering calls, and test the hardware
-            myself, which is the part no model can do for me.
-          </p>
+          <div class="about-body" data-reveal>
+            <p>
+              I am an Electronics and Telecommunication diploma graduate from Government Polytechnic Amravati and Lead Technician of the R&amp;D Club at Sipna College of Engineering and Technology. Every build starts by proving the concept and trade-offs before anything hits solder.
+            </p>
+            <p>
+              I use AI tools for software research, documentation, and scaffolding, then make the engineering calls and test the hardware myself.
+            </p>
+          </div>
         </div>
 
-        <div class="notes reveal">
-          <div class="note note-a">
-            <span class="note-num">15+</span>
-            <span class="note-cap">featured builds</span>
+        <div class="stats" data-reveal>
+          <div>
+            <b class="num">2018</b>
+            <span>Building hardware since</span>
           </div>
-          <div class="note note-b">
-            <span class="note-num">#1</span>
-            <span class="note-cap">national, hardware division</span>
+          <div>
+            <b class="num">5 nodes</b>
+            <span>11 relays running live at home</span>
           </div>
-          <div class="note note-c">
-            <span class="note-num">2018</span>
-            <span class="note-cap">building since</span>
-          </div>
-          <div class="note note-d">
-            <span class="note-num">Lead</span>
-            <span class="note-cap">technician, R&amp;D club</span>
+          <div>
+            <b class="num">#1</b>
+            <span>National hardware division</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ═══════════════════════════════════════════════════════════════
-         WHAT I BUILD  -  offset sketch panels
-         ═══════════════════════════════════════════════════════════════ -->
-    <section class="sec sec-tint" id="build">
-      <div class="shell">
-        <div class="sec-head reveal">
-          <h2 class="h2">What I actually build</h2>
+    <!-- Capabilities (2x2 Hairline Grid) -->
+    <section class="sec" id="build">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <h2>What I actually build</h2>
+          <p class="lead">Systems designed to stay predictable when connectivity or power drops.</p>
         </div>
 
-        <div class="panels">
-          <article class="panel reveal">
-            <svg class="panel-ico" aria-hidden="true"><use href="#d-chip"/></svg>
+        <div class="cap-grid">
+          <article class="cap-item" data-reveal>
             <h3>Embedded firmware</h3>
-            <p>Non-blocking ESP32 and Arduino firmware with watchdogs, persistent state and recovery behaviour designed for hardware that has to stay up.</p>
+            <p>Non-blocking ESP32 and Arduino firmware with watchdogs, NVS state, and deterministic boot recovery.</p>
           </article>
-
-          <article class="panel reveal">
-            <svg class="panel-ico" aria-hidden="true"><use href="#d-wifi-off"/></svg>
+          <article class="cap-item" data-reveal>
             <h3>Offline IoT</h3>
-            <p>Local-first dashboards, relay control and ESP-NOW links that keep working when the router, the Wi-Fi or the cloud disappears.</p>
+            <p>Local-first dashboards, relay control, and ESP-NOW links that operate without a router or cloud.</p>
           </article>
-
-          <article class="panel reveal">
-            <svg class="panel-ico" aria-hidden="true"><use href="#d-gear"/></svg>
+          <article class="cap-item" data-reveal>
             <h3>Robotics electronics</h3>
-            <p>Motor drivers, LiPo power paths, telemetry and competition wiring built for field repair and fast debugging under time pressure.</p>
+            <p>High-current motor drivers, LiPo paths, and telemetry built for fast diagnosis under competition pressure.</p>
           </article>
-
-          <article class="panel reveal">
-            <svg class="panel-ico" aria-hidden="true"><use href="#d-eye"/></svg>
+          <article class="cap-item" data-reveal>
             <h3>Edge vision</h3>
-            <p>Camera-assisted workflows on ESP32-CAM, OpenCV and YOLO, bridged to hardware for attendance, traffic and identity systems.</p>
+            <p>ESP32-CAM, OpenCV, and YOLO pipelines bridged to physical gates, traffic lights, and attendance hardware.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ═══════════════════════════════════════════════════════════════
-         SKILLS  -  weighted chip clusters, no progress bars
-         ═══════════════════════════════════════════════════════════════ -->
-    <section class="sec" id="skills">
-      <svg class="watermark watermark-left" aria-hidden="true"><use href="#d-bot-mark"/></svg>
-      <div class="shell">
-        <div class="sec-head reveal">
-          <span class="eyebrow">The toolbox</span>
-          <h2 class="h2">Things I reach for</h2>
-          <p class="sec-sub">Sized by how often I use them, not by a number I made up.</p>
+    <!-- Toolbox (Specification <dl> inside corner ticks) -->
+    <section class="sec sec--tight" id="skills">
+      <div class="container">
+        <div class="sec-head sec-head--split" data-reveal>
+          <h2>Things I reach for</h2>
+          <p class="lead">Silicon, buses, power hardware, and software tooling.</p>
         </div>
 
-        <div class="clusters">
-          <div class="cluster reveal">
-            <h3 class="cluster-name">Silicon</h3>
-            <ul class="chips">
-              <li class="chip lv3">ESP32 / ESP8266</li>
-              <li class="chip lv3">Arduino framework</li>
-              <li class="chip lv2">Embedded C / C++</li>
-              <li class="chip lv2">AsyncWebServer</li>
-              <li class="chip lv1">Raspberry Pi</li>
-            </ul>
+        <dl class="toolbox ticks" data-reveal>
+          <div>
+            <dt>Silicon</dt>
+            <dd>ESP32, ESP8266, Arduino framework, Embedded C/C++, AsyncWebServer, Raspberry Pi</dd>
           </div>
-
-          <div class="cluster reveal">
-            <h3 class="cluster-name">Talking to things</h3>
-            <ul class="chips">
-              <li class="chip lv2">ESP-NOW</li>
-              <li class="chip lv2">I2C / SPI / UART</li>
-              <li class="chip lv2">BLE</li>
-              <li class="chip lv1">CAN bus</li>
-              <li class="chip lv1">GSM / GPS</li>
-            </ul>
+          <div>
+            <dt>Talking to things</dt>
+            <dd>ESP-NOW, I2C, SPI, UART, BLE, CAN bus, GSM, GPS</dd>
           </div>
-
-          <div class="cluster reveal">
-            <h3 class="cluster-name">Hardware</h3>
-            <ul class="chips">
-              <li class="chip lv2">Motor drivers</li>
-              <li class="chip lv2">Sensor integration</li>
-              <li class="chip lv2">PCB / circuit design</li>
-              <li class="chip lv1">Power electronics</li>
-              <li class="chip lv1">LiPo BMS</li>
-            </ul>
+          <div>
+            <dt>Hardware</dt>
+            <dd>Motor drivers, sensor integration, PCB and circuit design, power electronics, LiPo BMS</dd>
           </div>
-
-          <div class="cluster reveal">
-            <h3 class="cluster-name">Software</h3>
-            <ul class="chips">
-              <li class="chip lv2">Python</li>
-              <li class="chip lv2">OpenCV</li>
-              <li class="chip lv2">HTML / CSS / JS</li>
-              <li class="chip lv1">YOLO</li>
-              <li class="chip lv1">Arduino IoT Cloud</li>
-              <li class="chip lv1">Google Sheets API</li>
-            </ul>
+          <div>
+            <dt>Software</dt>
+            <dd>Python, OpenCV, YOLO, HTML, CSS, JavaScript, Arduino IoT Cloud, Google Sheets API</dd>
           </div>
-        </div>
-
-        <p class="chip-key scribble">bigger = more hours on it</p>
+        </dl>
       </div>
     </section>
 
-    <!-- ═══════════════════════════════════════════════════════════════
-         WORK  -  bento: 3 featured + 6 index cards
-         ═══════════════════════════════════════════════════════════════ -->
-    <section class="sec sec-tint" id="work">
-      <div class="shell">
-        <div class="sec-head reveal">
-          <span class="eyebrow">Selected work</span>
-          <h2 class="h2">Eleven projects worth showing</h2>
-          <p class="sec-sub">I make a lot of experiments. These are the ones with a real problem behind them.</p>
+    <!-- Work (Switcher + Feature Ledger + Index + Live face.js Demo) -->
+    <section class="sec sec--band sec--loose" id="work">
+      <div class="container">
+        <div class="work-top" data-reveal>
+          <div class="sec-head">
+            <h2>Fourteen builds worth showing</h2>
+            <p class="lead">Hardware, firmware, and software backed by real bench constraints.</p>
+          </div>
+
+          <div class="seg" role="tablist" aria-label="Filter projects">
+            <button type="button" role="tab" aria-selected="true" data-filter="all">All (14)</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="featured">Featured (5)</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="index">Hardware index (6)</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="systems">Systems (3)</button>
+          </div>
         </div>
 
-        <div class="feature-grid">
-          <article class="feat feat-wide is-wip reveal">
-            <div class="feat-top">
-              <svg class="feat-ico" aria-hidden="true"><use href="#d-eye"/></svg>
-              <span class="tag tag-wip">newest, in progress</span>
+        <div class="work-group" data-group="featured">
+          <article class="feat feat--lead ticks" data-reveal>
+            <div class="feat-head">
+              <div>
+                <h3>SafetyFirst PPE Checkpoint</h3>
+                <span class="state-tag">Newest, in progress</span>
+              </div>
+              <span class="stack-note">Team Mojito, FAR AWAY 2026 (with Jasbir Singh Monga, Priyal Vairagade)</span>
             </div>
-            <h3>SafetyFirst PPE Checkpoint <span class="row-kind">team project</span></h3>
-            <p>
-              An access control gate for a work site, not a monitoring dashboard. A worker taps an
-              RFID badge, a camera checks their protective equipment against the site's live policy,
-              and the gate either lets them through or turns them away with the reason recorded.
+            <p class="feat-desc">
+              Access-control gate for work sites. RFID badge tap triggers live YOLOv8 gear verification against an editable shift policy; refusals photograph automatically while grants stay unrecorded, and critical gas alerts hold the gate shut. Software verified end to end ahead of Pi, RFID, and GPS hardware integration.
             </p>
-            <ul class="feat-points">
-              <li>YOLOv8 checks hardhat, vest and mask against a policy an admin can change mid shift, with no restart</li>
-              <li>Refusals are photographed automatically and grants never are, which is a deliberate privacy line</li>
-              <li>A critical sensor alert holds the gate outright, because full gear is still not safe in a gas leak</li>
-              <li>Verified end to end in software. The Pi, RFID and GPS code is written but has not met real hardware yet</li>
-            </ul>
             <div class="feat-foot">
-              <span class="stack">YOLOv8 / Python / Raspberry Pi / Web dashboard</span>
-              <span class="stack">Team Mojito, FAR AWAY 2026. Concept by Jasbir Singh Monga, with Priyal Vairagade</span>
+              <span class="stack">YOLOv8, Python, Raspberry Pi, Web dashboard</span>
             </div>
           </article>
 
-          <article class="feat feat-lead reveal">
-            <div class="feat-top">
-              <svg class="feat-ico" aria-hidden="true"><use href="#d-fish"/></svg>
-              <span class="tag tag-live">v1.0.1 active</span>
-            </div>
-            <h3>Smart Aquarium Controller</h3>
-            <p>
-              Offline-first ESP32 automation: scheduled feeding, pump cycling and four relays,
-              run from a mobile-first dashboard served off SPIFFS. The cloud is an extra layer,
-              never something the tank depends on.
-            </p>
-            <ul class="feat-points">
-              <li>Feeds the fish, cycles the pump and drives four relays with no internet at all</li>
-              <li>Holds long uptime, once a dashboard freeze was traced to duplicate async route registration</li>
-              <li>Recovers itself: missed feeds detected on boot, and a watchdog reboot if the cloud hangs</li>
-              <li>Relay states restored from NVS, so a power cut cannot change what is switched on</li>
-            </ul>
-            <div class="feat-foot">
-              <span class="stack">ESP32 / AsyncWebServer / SPIFFS / Arduino IoT Cloud</span>
-              <a class="feat-link" href="https://github.com/Bhavesh6/Smart-Aquarium-ESP32" target="_blank" rel="noopener noreferrer">
-                <svg class="ico ico-solid" aria-hidden="true"><use href="#d-github"/></svg>
-                Source
-              </a>
-            </div>
-          </article>
-
-          <article class="feat is-wip reveal">
-            <div class="feat-top">
-              <svg class="feat-ico" aria-hidden="true"><use href="#d-car"/></svg>
-              <span class="tag tag-wip">firmware in progress</span>
-            </div>
-            <h3>ESP32 Race Robot</h3>
-            <p>
-              A tank drive race robot on a two ESP32 ESP-NOW link, built for minimum latency with
-              telemetry coming back the other way. Bare chips, 43A drivers, and a remote that can
-              trim each side independently.
-            </p>
-            <ul class="feat-points">
-              <li>Two BTS7960 43A drivers with four Johnson 600RPM motors paired across them</li>
-              <li>INA226 on a 25A shunt puts live current and battery on the remote's OLED</li>
-              <li>Per side motor trim and a max speed limit, both saved to NVS</li>
-              <li>Joystick or button control, switchable on the remote</li>
-            </ul>
-            <div class="feat-foot">
-              <span class="stack">ESP32 x2 / BTS7960 / INA226 / 3S LiPo</span>
-              <a class="feat-link" href="https://github.com/Bhavesh6/ESP32-RoboRace-bot" target="_blank" rel="noopener noreferrer">
-                <svg class="ico ico-solid" aria-hidden="true"><use href="#d-github"/></svg>
-                Source
-              </a>
-            </div>
-          </article>
-
-          <article class="feat reveal">
-            <div class="feat-top">
-              <svg class="feat-ico" aria-hidden="true"><use href="#d-switch"/></svg>
-              <span class="tag tag-live">live in 5 rooms</span>
-            </div>
-            <h3>RainMaker Smart Switch System</h3>
-            <p>
-              A retrofit switch system running a five room house on bare ESP32-WROOM-32E modules,
-              hand wired rather than dev boards. The wall switches keep working with Wi-Fi and the
-              cloud fully down. Only the app and voice control need the internet.
-            </p>
-            <ul class="feat-points">
-              <li>Five nodes and eleven relays running a whole house, on hand wired bare modules</li>
-              <li>Wall switches keep working with Wi-Fi and the cloud completely down</li>
-              <li>No flicker boot: reads NVS, then drives each GPIO straight to the right state</li>
-              <li>Stays up through Wi-Fi bursts, with bulk caps on both rails to stop brownouts</li>
-              <li>Only a heap health watchdog may restart a node, never a Wi-Fi wobble</li>
-            </ul>
-            <div class="feat-foot">
-              <span class="stack">ESP32-WROOM-32E / ESP RainMaker / NVS</span>
-              <a class="feat-link" href="https://github.com/Bhavesh6/esp-rainmaker-smart-switches" target="_blank" rel="noopener noreferrer">
-                <svg class="ico ico-solid" aria-hidden="true"><use href="#d-github"/></svg>
-                Source
-              </a>
-            </div>
-          </article>
-
-          <article class="feat is-wip reveal">
-            <div class="feat-top">
-              <svg class="feat-ico" aria-hidden="true"><use href="#d-speaker"/></svg>
-              <span class="tag tag-wip">design phase</span>
-            </div>
-            <h3>SigmaDSP Marshall BT Speaker</h3>
-            <p>
-              A portable Bluetooth speaker built from raw chips instead of a module, aimed at
-              Marshall Middleton acoustics. ADAU1701 SigmaDSP, ESP32-WROVER over LDAC, TPA3116
-              and TPA3110 Class-D amplification, and live EQ tuning over I2C.
-            </p>
-            <ul class="feat-points">
-              <li>Four channels of Class-D with live EQ tuning over I2C</li>
-              <li>Whole design documented and reviewed before a single part is soldered</li>
-              <li>I2S clocking settled: the DSP is master, running off a 12.288MHz crystal</li>
-              <li>CY7C68013A repurposed as a DIY USBi programmer, so no proprietary tool needed</li>
-            </ul>
-            <div class="feat-foot">
-              <span class="stack">ADAU1701 / ESP32-WROVER / TPA3116 / LDAC</span>
-              <a class="feat-link" href="https://github.com/Bhavesh6/SigmaDSP-Marshall-BT-Speaker" target="_blank" rel="noopener noreferrer">
-                <svg class="ico ico-solid" aria-hidden="true"><use href="#d-github"/></svg>
-                Design doc
-              </a>
-            </div>
-          </article>
-        </div>
-
-        <div class="index-grid" id="moreBuilds">
-          <article class="idx reveal">
-            <svg class="idx-ico" aria-hidden="true"><use href="#d-drop"/></svg>
-            <h4>RO Water Purifier Controller</h4>
-            <p>
-              Replaces the stock board in a residential RO purifier. Sequenced inlet, pump and UV
-              cycle, TDS monitoring, dual filter life tracked in EEPROM, and relays that default
-              off so a power cut cannot leave the pump running.
-            </p>
-            <span class="stack">ESP32 / MAX7219 / TDS / EEPROM</span>
-            <a class="idx-link" href="https://github.com/Bhavesh6/ESP32-Water-Purifier-Controller" target="_blank" rel="noopener noreferrer">
-              <svg class="ico ico-solid" aria-hidden="true"><use href="#d-github"/></svg>
-              Source
-            </a>
-          </article>
-
-          <article class="idx reveal">
-            <svg class="idx-ico" aria-hidden="true"><use href="#d-pin"/></svg>
-            <h4>Hybrid GPS Tracker</h4>
-            <p>Dual SIM800L GSM and NEO-6M GPS tracker with multi-number emergency SMS and coordinate buffering when signal drops.</p>
-            <span class="stack">ESP32 / NEO-6M / SIM800L</span>
-          </article>
-
-          <article class="idx reveal">
-            <svg class="idx-ico" aria-hidden="true"><use href="#d-traffic"/></svg>
-            <h4>Smart Traffic Light + CV</h4>
-            <p>YOLO vehicle density analysis that retimes traffic lights, bridged to hardware over serial with one-green-at-a-time sequencing.</p>
-            <span class="stack">Python / OpenCV / YOLO / ESP8266</span>
-          </article>
-
-          <article class="idx reveal">
-            <svg class="idx-ico" aria-hidden="true"><use href="#d-cam"/></svg>
-            <h4>Face Recognition Attendance</h4>
-            <p>ESP32-CAM attendance system with FaceNet recognition, software flash control and live Google Sheets logging.</p>
-            <span class="stack">ESP32-CAM / FaceNet / Sheets API</span>
-          </article>
-
-          <article class="idx reveal">
-            <svg class="idx-ico" aria-hidden="true"><use href="#d-house"/></svg>
-            <h4>NodeMCU Smart Relay Panel</h4>
-            <p>Four-channel relay panel with IoT Cloud control, per-channel manual override and scheduled automation. Runs my aquarium and lighting.</p>
-            <span class="stack">ESP8266 / Arduino IoT Cloud</span>
-          </article>
-
-          <article class="idx reveal">
-            <svg class="idx-ico" aria-hidden="true"><use href="#d-vote"/></svg>
-            <h4>Face Recognition Voting Machine</h4>
-            <p>Biometric voting machine using FaceNet with triplet loss training for voter verification and duplicate vote prevention.</p>
-            <span class="stack">Python / FaceNet / OpenCV</span>
-          </article>
-        </div>
-
-        <!-- unhidden by script.js on small screens, where the full list is a long scroll -->
-        <button class="more-btn" id="moreBuildsBtn" type="button" hidden aria-expanded="false" aria-controls="moreBuilds">
-          <span class="more-btn-label">Show 4 more builds</span>
-          <svg class="more-btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
-        </button>
-
-        <!-- different discipline, so a different layout: wide rows -->
-        <div class="also">
-          <h3 class="also-head">Not everything I build is a circuit board</h3>
-
-          <div class="rows">
-            <article class="row reveal">
-              <svg class="row-ico" aria-hidden="true"><use href="#d-window"/></svg>
-              <div class="row-body">
-                <h4>VALVER B2B website <span class="row-kind">client work</span></h4>
-                <p>A B2B site for a steam and valve manufacturer. 27 product pages driven by content collections, an enquiry flow in place of a cart, and an image pipeline that keeps the whole thing static.</p>
-                <span class="stack">Astro / GSAP / Sharp / Netlify</span>
+          <div class="feat-grid">
+            <article class="feat ticks" data-reveal>
+              <div class="feat-head">
+                <h3>Smart Aquarium Controller</h3>
+                <span class="state-tag is-live">v1.0.1 active</span>
+              </div>
+              <p class="feat-desc">Offline-first ESP32 tank automation with SPIFFS dashboard, missed-feed recovery, watchdog reboot, and NVS relay persistence.</p>
+              <ul class="feat-points">
+                <li>Runs feeding, pump cycling, and 4 relays with zero internet</li>
+                <li>Fixed async route freeze and restores states from NVS on boot</li>
+              </ul>
+              <div class="feat-foot">
+                <span class="stack">ESP32, AsyncWebServer, SPIFFS, IoT Cloud</span>
+                <a class="feat-link" href="https://github.com/Bhavesh6/Smart-Aquarium-ESP32" target="_blank" rel="noopener noreferrer">
+                  <svg class="ico" aria-hidden="true"><use href="#i-github" /></svg>
+                  Source
+                </a>
               </div>
             </article>
 
-            <article class="row is-wip reveal">
-              <svg class="row-ico" aria-hidden="true"><use href="#d-face"/></svg>
-              <div class="row-body">
-                <h4>Companion robot face <span class="row-kind">in progress</span></h4>
-                <p>An expressive face for an elder-care robot. Two eyes drawn procedurally every frame, with emotions produced by interpolating a handful of numbers between presets. No image assets.</p>
-                <span class="stack">Python / pygame</span>
+            <article class="feat ticks" data-reveal>
+              <div class="feat-head">
+                <h3>ESP32 Race Robot</h3>
+                <span class="state-tag">Firmware in progress</span>
+              </div>
+              <p class="feat-desc">Tank-drive competition robot over a dual-ESP32 ESP-NOW link with live current and battery telemetry returned to the remote.</p>
+              <ul class="feat-points">
+                <li>2× BTS7960 43 A drivers paired with 4× Johnson 600 RPM motors</li>
+                <li>INA226 25 A shunt OLED telemetry plus NVS per-side motor trim</li>
+              </ul>
+              <div class="feat-foot">
+                <span class="stack">ESP32 ×2, BTS7960, INA226, 3S LiPo</span>
+                <a class="feat-link" href="https://github.com/Bhavesh6/ESP32-RoboRace-bot" target="_blank" rel="noopener noreferrer">
+                  <svg class="ico" aria-hidden="true"><use href="#i-github" /></svg>
+                  Source
+                </a>
+              </div>
+            </article>
+
+            <article class="feat ticks" data-reveal>
+              <div class="feat-head">
+                <h3>RainMaker Smart Switch System</h3>
+                <span class="state-tag is-live">Live in 5 rooms</span>
+              </div>
+              <p class="feat-desc">Five hand-wired bare ESP32-WROOM-32E nodes driving 11 relays across a house with zero-flicker NVS boot restore.</p>
+              <ul class="feat-points">
+                <li>Wall switches remain functional when Wi-Fi and cloud fail</li>
+                <li>Bulk rail capacitance stops brownouts; heap watchdog only</li>
+              </ul>
+              <div class="feat-foot">
+                <span class="stack">ESP32-WROOM-32E, ESP RainMaker, NVS</span>
+                <a class="feat-link" href="https://github.com/Bhavesh6/esp-rainmaker-smart-switches" target="_blank" rel="noopener noreferrer">
+                  <svg class="ico" aria-hidden="true"><use href="#i-github" /></svg>
+                  Source
+                </a>
+              </div>
+            </article>
+
+            <article class="feat ticks" data-reveal>
+              <div class="feat-head">
+                <h3>SigmaDSP Marshall BT Speaker</h3>
+                <span class="state-tag">Design phase</span>
+              </div>
+              <p class="feat-desc">Portable 4-channel Class-D Bluetooth speaker built from discrete silicon with live I2C EQ tuning and DIY USBi flashing.</p>
+              <ul class="feat-points">
+                <li>ADAU1701 master clocked at 12.288 MHz with ESP32-WROVER LDAC</li>
+                <li>TPA3116 and TPA3110 amps plus CY7C68013A USBi programmer</li>
+              </ul>
+              <div class="feat-foot">
+                <span class="stack">ADAU1701 SigmaDSP, ESP32-WROVER, TPA3116 Class-D, LDAC</span>
+                <a class="feat-link" href="https://github.com/Bhavesh6/SigmaDSP-Marshall-BT-Speaker" target="_blank" rel="noopener noreferrer">
+                  <svg class="ico" aria-hidden="true"><use href="#i-github" /></svg>
+                  Design doc
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="work-group" data-group="index">
+          <h3 class="group-title">Hardware index</h3>
+          <div class="index-list" id="moreBuilds">
+            <article class="idx-row" data-reveal>
+              <h4>RO Water Purifier Controller</h4>
+              <p>Replaces stock RO control with sequenced inlet, pump, UV cycle, TDS sensing, EEPROM filter tracking, and fail-off relays.</p>
+              <span class="stack">ESP32, MAX7219 display, TDS sensor, EEPROM</span>
+              <a class="idx-link" href="https://github.com/Bhavesh6/ESP32-Water-Purifier-Controller" target="_blank" rel="noopener noreferrer">Source</a>
+            </article>
+            <article class="idx-row" data-reveal>
+              <h4>Hybrid GPS Tracker</h4>
+              <p>Dual SIM800L GSM and NEO-6M GPS tracker with multi-number emergency SMS and coordinate buffering offline.</p>
+              <span class="stack">ESP32, NEO-6M module, SIM800L GSM</span>
+            </article>
+            <article class="idx-row" data-reveal>
+              <h4>Smart Traffic Light + CV</h4>
+              <p>YOLO vehicle density timing bridged over serial with interlocked one-green-at-a-time signal sequencing.</p>
+              <span class="stack">Python, OpenCV, YOLO, ESP8266</span>
+            </article>
+            <article class="idx-row" data-reveal>
+              <h4>Face Recognition Attendance</h4>
+              <p>ESP32-CAM capture node paired with FaceNet recognition, flash control, and live Google Sheets logging.</p>
+              <span class="stack">ESP32-CAM, FaceNet, Sheets API</span>
+            </article>
+            <article class="idx-row" data-reveal>
+              <h4>NodeMCU Smart Relay Panel</h4>
+              <p>Four-channel relay board with IoT Cloud scheduling and physical per-channel manual overrides for tank lighting.</p>
+              <span class="stack">ESP8266, Arduino IoT Cloud</span>
+            </article>
+            <article class="idx-row" data-reveal>
+              <h4>Face Recognition Voting Machine</h4>
+              <p>Biometric verification prototype trained with FaceNet triplet loss to prevent duplicate ballot submissions.</p>
+              <span class="stack">Python, FaceNet, OpenCV</span>
+            </article>
+          </div>
+
+          <button class="btn btn--line more-btn" id="moreBuildsBtn" type="button" hidden aria-expanded="false" aria-controls="moreBuilds">
+            <span class="more-btn-label">Show more builds</span>
+          </button>
+        </div>
+
+        <div class="work-group" data-group="systems">
+          <h3 class="group-title">Not everything is a circuit board</h3>
+          <div class="sys-list">
+            <article class="sys-row" data-reveal>
+              <div class="sys-main">
+                <h4>VALVER B2B website</h4>
+                <span class="state-tag">Client work</span>
+                <p>Static 27-page B2B catalogue for a steam and valve manufacturer with content collections and an enquiry workflow.</p>
+              </div>
+              <span class="stack">Astro, GSAP, Sharp, Netlify</span>
+            </article>
+
+            <article class="sys-row sys-row--demo" data-reveal>
+              <div class="sys-main">
+                <h4>Companion robot face</h4>
+                <span class="state-tag">In progress</span>
+                <p>Browser port of <code>face.py</code> from an elder-care robot. Procedural eyelids interpolate between presets every frame with zero sprite assets.</p>
+                <span class="stack">Python, pygame, Canvas 2D</span>
               </div>
 
-              <!-- the project running in the page, ported from its own source -->
-              <div class="demo">
+              <div class="demo ticks">
                 <div class="demo-screen">
-                  <canvas id="demoFace"></canvas>
+                  <canvas id="demoFace" aria-label="Interactive companion robot face expression tester"></canvas>
                 </div>
                 <div class="demo-controls" role="group" aria-label="Robot face expression">
-                  <button type="button" class="demo-btn is-on" data-face="idle">idle</button>
-                  <button type="button" class="demo-btn" data-face="happy">happy</button>
-                  <button type="button" class="demo-btn" data-face="sad">sad</button>
-                  <button type="button" class="demo-btn" data-face="thinking">thinking</button>
-                  <button type="button" class="demo-btn" data-face="listening">listening</button>
-                  <button type="button" class="demo-btn" data-face="speaking">speaking</button>
+                  <button type="button" class="demo-btn is-on" aria-pressed="true" data-face="idle">idle</button>
+                  <button type="button" class="demo-btn" aria-pressed="false" data-face="happy">happy</button>
+                  <button type="button" class="demo-btn" aria-pressed="false" data-face="sad">sad</button>
+                  <button type="button" class="demo-btn" aria-pressed="false" data-face="thinking">thinking</button>
+                  <button type="button" class="demo-btn" aria-pressed="false" data-face="listening">listening</button>
+                  <button type="button" class="demo-btn" aria-pressed="false" data-face="speaking">speaking</button>
                 </div>
-                <p class="demo-note scribble">go on, press one</p>
               </div>
             </article>
 
-            <article class="row reveal">
-              <svg class="row-ico" aria-hidden="true"><use href="#d-dock"/></svg>
-              <div class="row-body">
+            <article class="sys-row" data-reveal>
+              <div class="sys-main">
                 <h4>PC Dock</h4>
-                <p>An old Android phone turned into an always-on desk dock: live CPU and GPU meters, a media remote and a configurable macro pad, served over the LAN with no cloud.</p>
-                <span class="stack">Node / PowerShell / Android WebView</span>
+                <p>Old Android phone repurposed into a LAN desk monitor with live CPU/GPU readouts, media controls, and a macro pad.</p>
               </div>
-              <a class="row-link" href="https://github.com/Bhavesh6/pc-dock" target="_blank" rel="noopener noreferrer">
-                <svg class="ico ico-solid" aria-hidden="true"><use href="#d-github"/></svg>
-                Source
-              </a>
+              <div class="sys-meta">
+                <span class="stack">Node, PowerShell, Android WebView</span>
+                <a class="idx-link" href="https://github.com/Bhavesh6/pc-dock" target="_blank" rel="noopener noreferrer">Source</a>
+              </div>
             </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ═══════════════════════════════════════════════════════════════
-         WINS  -  taped notes, asymmetric trio
-         ═══════════════════════════════════════════════════════════════ -->
+    <!-- Wins (Full-width Hairline Rows) -->
     <section class="sec" id="wins">
-      <svg class="watermark watermark-right" aria-hidden="true"><use href="#d-bot-mark"/></svg>
-      <div class="shell">
-        <div class="sec-head reveal">
-          <h2 class="h2">Wins worth framing</h2>
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <h2>Wins worth framing</h2>
         </div>
 
-        <div class="wins">
-          <article class="win reveal">
-            <span class="tape" aria-hidden="true"></span>
-            <svg class="win-ico" aria-hidden="true"><use href="#d-medal"/></svg>
-            <span class="win-where">National</span>
-            <h3>1st place, hardware division</h3>
-            <p>Won the hardware category at CMR Hackfest 3.0, representing the R&amp;D Club at Sipna College of Engineering and Technology.</p>
+        <div class="win-rows">
+          <article class="win-row" data-reveal>
+            <span class="win-rank num">1st</span>
+            <div>
+              <h3>Hardware division, CMR Hackfest 3.0</h3>
+              <p>National category win representing the Sipna College R&amp;D Club.</p>
+            </div>
+            <span class="win-scope">National</span>
           </article>
-
-          <article class="win reveal">
-            <span class="tape" aria-hidden="true"></span>
-            <svg class="win-ico" aria-hidden="true"><use href="#d-medal"/></svg>
-            <span class="win-where">National</span>
-            <h3>2nd runner up, overall</h3>
-            <p>Placed 2nd runner up overall at CMR Hackfest 3.0 against teams from across India, with an embedded systems project.</p>
+          <article class="win-row" data-reveal>
+            <span class="win-rank num">3rd</span>
+            <div>
+              <h3>Second runner up overall, CMR Hackfest 3.0</h3>
+              <p>Placed against national software and hardware teams with an embedded systems build.</p>
+            </div>
+            <span class="win-scope">National</span>
           </article>
-
-          <article class="win reveal">
-            <span class="tape" aria-hidden="true"></span>
-            <svg class="win-ico" aria-hidden="true"><use href="#d-flag"/></svg>
-            <span class="win-where">College level</span>
-            <h3>Multiple robo race podiums</h3>
-            <p>Several college-level prizes, solo and with teams. At one event our entries took 1st, 2nd and 3rd in the Robo Race category outright.</p>
+          <article class="win-row" data-reveal>
+            <span class="win-rank num">1, 2, 3</span>
+            <div>
+              <h3>Robo Race podium sweep</h3>
+              <p>Multiple college-level prizes solo and with teams, including sweeping 1st, 2nd, and 3rd outright.</p>
+            </div>
+            <span class="win-scope">College level</span>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ═══════════════════════════════════════════════════════════════
-         JOURNEY  -  hand-drawn dashed timeline
-         ═══════════════════════════════════════════════════════════════ -->
-    <section class="sec sec-tint" id="journey">
-      <div class="shell">
-        <div class="sec-head reveal">
-          <h2 class="h2">How I got here</h2>
+    <!-- Journey (<ol> with CSS counter) -->
+    <section class="sec sec--tight" id="journey">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <h2>How I got here</h2>
         </div>
 
         <ol class="road">
-          <li class="stop reveal">
-            <span class="stop-when">2023 to present</span>
+          <li class="stop" data-reveal>
+            <span class="stop-when num">2023 to present</span>
             <h3>Lead Technician, R&amp;D Club</h3>
-            <span class="stop-where">Sipna College of Engineering and Technology</span>
-            <p>
-              I lead R&amp;D-first planning, hardware design and embedded work for real builds:
-              comparing concepts and trade-offs before anything gets soldered, then taking the
-              result to national and college competitions.
-            </p>
+            <p class="stop-where">Sipna College of Engineering and Technology</p>
+            <p>Lead R&amp;D planning, hardware architecture, and embedded debugging from concept trade-offs through national competitions.</p>
           </li>
-
-          <li class="stop reveal">
-            <span class="stop-when">2023 to 2026</span>
+          <li class="stop" data-reveal>
+            <span class="stop-when num">2023 to 2026</span>
             <h3>Diploma, Electronics &amp; Telecommunication</h3>
-            <span class="stop-where">Government Polytechnic Amravati</span>
-            <p>
-              Specialised in embedded systems, IoT and robotics. Built hardware projects
-              alongside the coursework, plus a long tail of experiments, and won a national
-              hackathon along the way.
-            </p>
+            <p class="stop-where">Government Polytechnic Amravati</p>
+            <p>Focused on embedded systems, IoT, and robotics while shipping field-ready hardware projects alongside coursework.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- ═══════════════════════════════════════════════════════════════
-         CONTACT
-         ═══════════════════════════════════════════════════════════════ -->
-    <section class="sec contact" id="contact">
-      <div class="shell contact-inner">
-        <svg class="contact-doodle" viewBox="0 0 200 90" aria-hidden="true"><g filter="url(#rough-lite)">
-          <path d="M10 60c20-30 50-45 90-45s70 15 90 45" />
-          <path d="M10 60l14-4M10 60l4 14" />
-          <path d="M190 60l-14-4M190 60l-4 14" />
-        </g></svg>
-
-        <h2 class="h2 contact-title">Got a hardware problem<br />that keeps failing?</h2>
-        <p class="contact-text">
-          I like the ones that only break in the field. Embedded systems, robotics, awkward
-          power paths, sensors that lie to you. Send it over.
-        </p>
-
-        <div class="contact-cta">
-          <a href="mailto:bhavesh.waghmare05@gmail.com" class="btn btn-primary btn-mail">
-            <svg class="ico" aria-hidden="true"><use href="#d-mail"/></svg>
-            bhavesh.waghmare05@gmail.com
-          </a>
-          <a href="https://github.com/Bhavesh6" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-            <svg class="ico ico-solid" aria-hidden="true"><use href="#d-github"/></svg>
-            GitHub
-          </a>
+    <!-- Contact (Hire Close) -->
+    <section class="sec sec--band sec--tight" id="contact">
+      <div class="container contact-wrap">
+        <div class="sec-head" data-reveal>
+          <h2>Got a hardware problem that keeps failing?</h2>
+          <p class="lead">Embedded systems, robotics, awkward power paths, and sensors that drift in the field.</p>
         </div>
 
-        <p class="contact-where">Amravati, Maharashtra, India</p>
+        <div class="contact-actions" data-reveal>
+          <a href="mailto:bhavesh.waghmare05@gmail.com" class="btn">
+            <svg class="ico" aria-hidden="true"><use href="#i-mail" /></svg>
+            bhavesh.waghmare05@gmail.com
+          </a>
+          <a href="https://github.com/Bhavesh6" target="_blank" rel="noopener noreferrer" class="btn btn--line">
+            <svg class="ico" aria-hidden="true"><use href="#i-github" /></svg>
+            GitHub
+          </a>
+          <span class="contact-loc">Amravati, Maharashtra, India</span>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- ═══════════════════════════════════════════════════════════════
-       THE LITTLE ONE
-       Wanders the margin, gets bored, finds things to do. Decorative, so
-       it is hidden from assistive tech and can be sent away.
-       ═══════════════════════════════════════════════════════════════ -->
-  <div class="buddy" id="buddy" hidden>
-    <p class="buddy-bubble scribble" id="buddyBubble" aria-hidden="true"></p>
-
-    <div class="buddy-stage" aria-hidden="true">
-      <svg class="buddy-prop" id="buddyProp" viewBox="0 0 32 32"><use href="#p-zzz" id="buddyPropUse"/></svg>
-
-      <!-- Deliberately the SAME drawing as the hero robot, same viewBox and
-           same paths, just rendered small. It is one character that got out,
-           not a second robot. -->
-      <svg class="buddy-bot" viewBox="0 0 420 530">
-        <g filter="url(#rough-lite)">
-          <path class="bd-wire" d="M211 96c-6-20 12-26 6-44" />
-          <circle class="bd-bulb" cx="216" cy="44" r="12" />
-          <path class="bd-head" d="M104 96h212c9 0 16 7 16 16v150c0 9-7 16-16 16H104c-9 0-16-7-16-16V112c0-9 7-16 16-16z" />
-          <path class="bd-part" d="M72 158h16v56H72zM332 158h16v56h-16z" />
-          <path class="bd-part" d="M186 278v26M234 278v26" />
-          <path class="bd-body" d="M122 304h176c8 0 14 6 14 14v106c0 8-6 14-14 14H122c-8 0-14-6-14-14V318c0-8 6-14 14-14z" />
-          <path class="bd-chip" d="M172 340h76v58h-76z" />
-          <path class="bd-arm bd-arm-l" d="M108 344c-28 6-40 26-36 52" />
-          <path class="bd-arm bd-arm-r" d="M312 344c28 6 40 26 36 52" />
-          <path class="bd-leg bd-leg-l" d="M168 434v48M146 486h44" />
-          <path class="bd-leg bd-leg-r" d="M252 434v48M230 486h44" />
-        </g>
-      </svg>
-
-      <canvas class="buddy-face" id="buddyFace"></canvas>
-    </div>
-
-  </div>
-
   <footer class="foot">
-    <div class="shell foot-inner">
-      <p class="foot-motto scribble">Life is a DIY project.</p>
-      <div class="foot-meta">
-        <p>&copy; 2026 Bhavesh Waghmare</p>
-        <p class="foot-note">HTML, CSS and JavaScript, vibecoded with AI. The hardware wasn't.</p>
+    <div class="container foot-inner">
+      <div class="foot-mast">
+        <span class="brand">Bhavesh Waghmare</span>
+        <p class="foot-motto">Life is a DIY project.</p>
+      </div>
+
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#about">About</a>
+        <a href="#build">Capabilities</a>
+        <a href="#work">Work</a>
+        <a href="#wins">Wins</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="foot-legal">
+        <span>&copy; 2026 Bhavesh Waghmare</span>
+        <span>Plain HTML, CSS, and JavaScript.</span>
       </div>
     </div>
   </footer>
