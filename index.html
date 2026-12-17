@@ -198,15 +198,15 @@
       <div class="container">
         <div class="work-top" data-reveal>
           <div class="sec-head">
-            <h2>Fifteen builds worth showing</h2>
-            <p class="lead">Two active builds on the bench, one locked design, plus shipped firmware and software.</p>
+            <h2>Seventeen builds worth showing</h2>
+            <p class="lead">Two active builds on the bench, one locked design, plus shipped firmware, SCADA, and AI tooling.</p>
           </div>
 
           <div class="seg" role="tablist" aria-label="Filter projects">
-            <button type="button" role="tab" aria-selected="true" data-filter="all">All (15)</button>
-            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="featured">Featured (6)</button>
+            <button type="button" role="tab" aria-selected="true" data-filter="all">All (17)</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="featured">Featured (7)</button>
             <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="index">Hardware index (6)</button>
-            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="systems">Systems (3)</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="systems">Systems (4)</button>
           </div>
         </div>
 
@@ -272,6 +272,25 @@
                 <a class="feat-link" href="https://github.com/Bhavesh6/SigmaDSP-Marshall-BT-Speaker" target="_blank" rel="noopener noreferrer">
                   <svg class="ico" aria-hidden="true"><use href="#i-github" /></svg>
                   Design doc
+                </a>
+              </div>
+            </article>
+
+            <article class="feat ticks" data-reveal>
+              <div class="feat-head">
+                <h3>Industrial Equipment RUL SCADA</h3>
+                <span class="state-tag">IIoT digital twin</span>
+              </div>
+              <p class="feat-desc">Real-time predictive maintenance and Remaining Useful Life SCADA system for an RS-380 DC motor testbed, pairing ESP32 FreeRTOS telemetry with ML prognostics.</p>
+              <ul class="feat-points">
+                <li>12-bit ADC1 sampling (ACS712 current, DS18B20 temp, 801S vibration, KY-040 encoder) streamed over USB Serial and UDP (:8888)</li>
+                <li>Python edge server with SQLite historian, Virtual 3S BMS interlock, GBR + Random Forest RUL (R² = 0.82), Isolation Forest, SHAP, and ISO 13374 RAG copilot</li>
+              </ul>
+              <div class="feat-foot">
+                <span class="stack">ESP32 FreeRTOS, Python SCADA, Random Forest, SHAP, SQLite</span>
+                <a class="feat-link" href="https://github.com/Bhavesh6/industrial-equipment-rul" target="_blank" rel="noopener noreferrer">
+                  <svg class="ico" aria-hidden="true"><use href="#i-github" /></svg>
+                  Source
                 </a>
               </div>
             </article>
@@ -414,6 +433,18 @@
                   <button type="button" class="btn btn--line btn--action" id="demoBlink">Blink</button>
                   <button type="button" class="btn btn--line btn--action" id="demoWink">Wink</button>
                 </div>
+              </div>
+            </article>
+
+            <article class="sys-row" data-reveal>
+              <div class="sys-main">
+                <h4>Orchestra &amp; Free Orchestra</h4>
+                <span class="state-tag is-live">Active build</span>
+                <p>Verification-first agentic development environment and local desktop app (<code>desktop.py</code>) with declarative <code>gates.yaml</code> completion checks, schema/pinmap contract generation (<code>pins.h</code>, OpenAPI, SQL), an Anthropic <code>/v1/messages</code> proxy, and automatic failover across free cloud inference tiers.</p>
+              </div>
+              <div class="sys-meta">
+                <span class="stack">Python, Anthropic proxy, MCP server, NVIDIA Build, Groq</span>
+                <a class="idx-link" href="https://github.com/Bhavesh6/Orchestra" target="_blank" rel="noopener noreferrer">Source</a>
               </div>
             </article>
 
