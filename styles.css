@@ -90,6 +90,12 @@
   font-size: var(--text-sm);
 }
 
+.btn--action {
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  font-size: var(--text-sm);
+}
+
 .btn--ctrl {
   min-height: 44px;
   padding: 0 var(--space-md);
@@ -212,7 +218,7 @@
 }
 
 @media (max-width: 60rem) {
-  .btn--nav {
+  .nav .btn--nav {
     display: none;
   }
 

@@ -175,19 +175,19 @@
         <dl class="toolbox ticks" data-reveal>
           <div>
             <dt>Silicon</dt>
-            <dd>ESP32, ESP8266, Arduino framework, Embedded C/C++, AsyncWebServer, Raspberry Pi</dd>
+            <dd>ESP32, ESP32-S3, ESP8266, ADAU1701 SigmaDSP, Embedded C/C++, Raspberry Pi</dd>
           </div>
           <div>
             <dt>Talking to things</dt>
-            <dd>ESP-NOW, I2C, SPI, UART, BLE, CAN bus, GSM, GPS</dd>
+            <dd>ESP-NOW, I2S, I2C, SPI, UART, BLE, CAN bus, GSM, GPS</dd>
           </div>
           <div>
             <dt>Hardware</dt>
-            <dd>Motor drivers, sensor integration, PCB and circuit design, power electronics, LiPo BMS</dd>
+            <dd>Class-D audio, motor drivers, sensor integration, PCB design, power electronics, LiPo BMS</dd>
           </div>
           <div>
             <dt>Software</dt>
-            <dd>Python, OpenCV, YOLO, HTML, CSS, JavaScript, Arduino IoT Cloud, Google Sheets API</dd>
+            <dd>Python, PyQt6, Node.js, OpenCV, YOLO, HTML/CSS/JS, Arduino IoT Cloud, Google Sheets API</dd>
           </div>
         </dl>
       </div>
@@ -199,7 +199,7 @@
         <div class="work-top" data-reveal>
           <div class="sec-head">
             <h2>Fifteen builds worth showing</h2>
-            <p class="lead">Three active builds on the bench, plus shipped firmware, robotics, and software.</p>
+            <p class="lead">Two active builds on the bench, one locked design, plus shipped firmware and software.</p>
           </div>
 
           <div class="seg" role="tablist" aria-label="Filter projects">
@@ -220,10 +220,10 @@
               <span class="stack-note">Cozmo / Vector-style AI desk companion, running live on this page</span>
             </div>
             <p class="feat-desc">
-              Expressive desktop companion built in Python and PyQt6 with a 60 FPS 4-corner Bezier face engine, damped spring interpolation, EyeDart micro-saccades, faster-whisper offline wake-word listening, Kokoro neural voice, and 4D affective memory.
+              Python and PyQt6 desktop companion with a 60 FPS 56-parameter Bezier face rig, 21 Cozmo expressions, EyeDart micro-saccades, faster-whisper offline STT, Kokoro/Piper neural TTS, and 4D homeostatic SQLite memory.
             </p>
             <div class="feat-foot">
-              <span class="stack">Python, PyQt6, faster-whisper, Kokoro TTS, SQLite</span>
+              <span class="stack">Python, PyQt6, faster-whisper, Kokoro/Piper ONNX, SQLite</span>
               <div class="feat-links">
                 <a class="feat-link" href="#echoFaceSection">Try live face</a>
                 <a class="feat-link" href="https://github.com/Bhavesh6/echo-companion" target="_blank" rel="noopener noreferrer">
@@ -240,10 +240,10 @@
                 <h3>ROBO Race Bot Wireless</h3>
                 <span class="state-tag is-live">Active build</span>
               </div>
-              <p class="feat-desc">Championship 4WD invertible race bot and handheld cockpit remote on ESP32-S3, dual BTS7960 43 A drivers, and bare-metal ESP-NOW under 2 ms latency.</p>
+              <p class="feat-desc">4WD invertible race bot (ESP32-S3 RX) and OLED cockpit remote (ESP32 TX) running 200 Hz bare-metal ESP-NOW (&lt;2 ms reflex, 100 ms failsafe).</p>
               <ul class="feat-points">
-                <li>4× Johnson 600 RPM motors (18.12 kg·cm) with MPU-6050 auto-invert flip remapping</li>
-                <li>Dual-core FreeRTOS telemetry: 3S cell voltages, BTS7960 current sense, and DS18B20 temps</li>
+                <li>Dual BTS7960 43 A drivers (20 kHz MCPWM), 4× Johnson 600 RPM motors, and MPU-6050 auto-flip</li>
+                <li>Core 1 reflex / Core 0 telemetry: 3S cell voltages, BTS7960 current sense, and 3× DS18B20 temps</li>
               </ul>
               <div class="feat-foot">
                 <span class="stack">ESP32-S3, BTS7960 drivers, ESP-NOW, MPU-6050</span>
@@ -260,15 +260,15 @@
             <article class="feat ticks" data-reveal>
               <div class="feat-head">
                 <h3>SigmaDSP Marshall BT Speaker</h3>
-                <span class="state-tag is-live">Active build</span>
+                <span class="state-tag">V4.1 design locked</span>
               </div>
-              <p class="feat-desc">Portable 4-channel Class-D Bluetooth speaker built from discrete silicon with live I2C EQ tuning and DIY USBi flashing.</p>
+              <p class="feat-desc">4-channel Class-D WiFi/BT speaker architecture: ESP32-WROVER-IE I2S master (48 kHz/24-bit, 3.072 MHz BCLK&rarr;MCLKI 64&times;fs) driving ADAU1701 SigmaDSP.</p>
               <ul class="feat-points">
-                <li>ADAU1701 master clocked at 12.288 MHz with ESP32-WROVER (LDAC, aptX, AAC)</li>
-                <li>TPA3116 and TPA3110 Class-D amps plus CY7C68013A USBi programmer</li>
+                <li>squeezelite-esp32 WiFi lossless (AirPlay ALAC, Spotify Connect, microSD FLAC), AUX, BT SBC/AAC (LDAC/aptX dropped)</li>
+                <li>TPA3116D2 + TPA3110D2 (20 dB gain), LR4 @ 4.0 kHz + HPF/limiter, I2C safeload, TCPi WiFi bridge + 24LC256 self-boot</li>
               </ul>
               <div class="feat-foot">
-                <span class="stack">ADAU1701 SigmaDSP, ESP32-WROVER, TPA3116 Class-D, LDAC</span>
+                <span class="stack">ADAU1701 SigmaDSP, ESP32-WROVER-IE, TPA3116D2, squeezelite-esp32</span>
                 <a class="feat-link" href="https://github.com/Bhavesh6/SigmaDSP-Marshall-BT-Speaker" target="_blank" rel="noopener noreferrer">
                   <svg class="ico" aria-hidden="true"><use href="#i-github" /></svg>
                   Design doc
@@ -294,15 +294,15 @@
             <article class="feat ticks" data-reveal>
               <div class="feat-head">
                 <h3>Smart Aquarium Controller</h3>
-                <span class="state-tag is-live">v1.0.1 active</span>
+                <span class="state-tag is-live">v1.1.0 active</span>
               </div>
-              <p class="feat-desc">Offline-first ESP32 tank automation with SPIFFS dashboard, missed-feed recovery, watchdog reboot, and NVS relay persistence.</p>
+              <p class="feat-desc">Offline-first ESP32 tank controller with SPIFFS UI, IST NTP feeder, pump timer, 4 NVS relays, 5-min watchdog, and Arduino IoT Cloud sync.</p>
               <ul class="feat-points">
-                <li>Runs feeding, pump cycling, and 4 relays with zero internet</li>
-                <li>Fixed async route freeze and restores states from NVS on boot</li>
+                <li>Scheduled feeding with missed-feed recovery, pump cycles, and 4 relays offline</li>
+                <li>v1.1.0 optional Netlify + Cloudflare Workers/D1/R2 cloud dashboard and HTTP OTA updates</li>
               </ul>
               <div class="feat-foot">
-                <span class="stack">ESP32, AsyncWebServer, SPIFFS, IoT Cloud</span>
+                <span class="stack">ESP32, AsyncWebServer, SPIFFS, Workers / D1</span>
                 <a class="feat-link" href="https://github.com/Bhavesh6/Smart-Aquarium-ESP32" target="_blank" rel="noopener noreferrer">
                   <svg class="ico" aria-hidden="true"><use href="#i-github" /></svg>
                   Source
@@ -315,10 +315,10 @@
                 <h3>RainMaker Smart Switch System</h3>
                 <span class="state-tag is-live">Live in 5 rooms</span>
               </div>
-              <p class="feat-desc">Five hand-wired bare ESP32-WROOM-32E nodes driving 11 relays across a house with zero-flicker NVS boot restore.</p>
+              <p class="feat-desc">Five hand-wired bare ESP32-WROOM-32E nodes driving 11 opto-isolated relays across 5 rooms with zero-flicker NVS boot restore.</p>
               <ul class="feat-points">
-                <li>Wall switches remain functional when Wi-Fi and cloud fail</li>
-                <li>Bulk rail capacitance stops brownouts; heap watchdog only</li>
+                <li>Wall switches work locally when Wi-Fi and cloud fail; RC-debounced inputs with 3.3V/5V isolation</li>
+                <li>Bulk rail capacitance stops brownouts; 2-tier Wi-Fi recovery and heap-only watchdog</li>
               </ul>
               <div class="feat-foot">
                 <span class="stack">ESP32-WROOM-32E, ESP RainMaker, NVS</span>
@@ -336,8 +336,8 @@
           <div class="index-list" id="moreBuilds">
             <article class="idx-row" data-reveal>
               <h4>RO Water Purifier Controller</h4>
-              <p>Replaces stock RO control with sequenced inlet, pump, UV cycle, TDS sensing, EEPROM filter tracking, and fail-off relays.</p>
-              <span class="stack">ESP32, MAX7219 display, TDS sensor, EEPROM</span>
+              <p>Autonomous offline ESP32 controller replacing stock RO PCB: staggered inlet/pump/UV relays, 5-min dispense shutoff, TDS alert, and EEPROM filter life.</p>
+              <span class="stack">ESP32, MAX7219 64×8, TDS sensor, EEPROM</span>
               <a class="idx-link" href="https://github.com/Bhavesh6/ESP32-Water-Purifier-Controller" target="_blank" rel="noopener noreferrer">Source</a>
             </article>
             <article class="idx-row" data-reveal>
@@ -388,8 +388,8 @@
               <div class="sys-main">
                 <h4>Echo Companion face engine</h4>
                 <span class="state-tag is-live">Live port</span>
-                <p>Browser port of <code>echo_core/face_rig.py</code> from Echo Companion. Damped spring physics, 4-corner Bezier eyes, curved eyelids, EyeDart micro-saccades, and single-eye winks rendered at 60 FPS.</p>
-                <span class="stack">Python, face_rig.py, Canvas 2D</span>
+                <p>Browser port of <code>echo_core/face_rig.py</code> and <code>echo_core/avatar_widget.py</code> from Echo Companion. Damped spring physics, 4-corner Bezier eyes, curved eyelids, EyeDart micro-saccades, and single-eye winks rendered at 60 FPS.</p>
+                <span class="stack">Python, face_rig.py, avatar_widget.py, Canvas 2D</span>
               </div>
 
               <div class="demo ticks">
@@ -411,8 +411,8 @@
                   <button type="button" class="demo-btn" aria-pressed="false" data-face="angry">angry</button>
                 </div>
                 <div class="demo-actions">
-                  <button type="button" class="btn btn--line btn--nav" id="demoBlink">Blink</button>
-                  <button type="button" class="btn btn--line btn--nav" id="demoWink">Wink</button>
+                  <button type="button" class="btn btn--line btn--action" id="demoBlink">Blink</button>
+                  <button type="button" class="btn btn--line btn--action" id="demoWink">Wink</button>
                 </div>
               </div>
             </article>
@@ -420,10 +420,10 @@
             <article class="sys-row" data-reveal>
               <div class="sys-main">
                 <h4>PC Dock</h4>
-                <p>Old Android phone repurposed into a LAN desk monitor with live CPU/GPU readouts, media controls, and a macro pad.</p>
+                <p>Dependency-free Node.js (:7777) LAN desk dock for an Android WebView kiosk with LibreHardwareMonitor stats, Windows media controls, and swipeable macro pages.</p>
               </div>
               <div class="sys-meta">
-                <span class="stack">Node, PowerShell, Android WebView</span>
+                <span class="stack">Node.js, PowerShell, Android WebView</span>
                 <a class="idx-link" href="https://github.com/Bhavesh6/pc-dock" target="_blank" rel="noopener noreferrer">Source</a>
               </div>
             </article>

@@ -45,6 +45,7 @@
   /* ── Hero procedural RobotFace (port of face.py) ──────────────────── */
   var finePointer = window.matchMedia("(pointer: fine)").matches;
   var heroFace = null;
+  var demoFace = null;
   var heroFaceStateEl = document.getElementById("heroFaceState");
 
   function setHeroFaceState(name) {
@@ -98,18 +99,13 @@
         }, { passive: true });
 
         document.addEventListener("pointerleave", function () { heroFace.lookAt(null); });
-
-        document.querySelectorAll(".hero-cta .btn").forEach(function (b) {
-          b.addEventListener("pointerenter", function () { setHeroFaceState("happy"); });
-          b.addEventListener("pointerleave", function () { setHeroFaceState("idle"); });
-        });
       }
     }
 
     /* ── Interactive demo RobotFace ────────────────────────────────── */
     var demoCanvas = document.getElementById("demoFace");
     if (demoCanvas) {
-      var demoFace = new RobotFace(demoCanvas, { color: accentColor, highlightColor: highlightColor, initial: "calm", reduced: reduced });
+      demoFace = new RobotFace(demoCanvas, { color: accentColor, highlightColor: highlightColor, initial: "calm", reduced: reduced });
       demoFace.start();
 
       if (hasIO && !reduced) {
@@ -122,21 +118,30 @@
       var demoBtns = document.querySelectorAll(".demo-btn");
       demoBtns.forEach(function (btn) {
         btn.addEventListener("click", function () {
+          var face = btn.dataset.face;
           demoBtns.forEach(function (b) {
             b.classList.remove("is-on");
             b.setAttribute("aria-pressed", "false");
           });
           btn.classList.add("is-on");
           btn.setAttribute("aria-pressed", "true");
-          demoFace.setState(btn.dataset.face);
-          setHeroFaceState(btn.dataset.face);
+          demoFace.setState(face);
+          setHeroFaceState(face);
+          var idx = heroCycle.indexOf(face);
+          heroIdx = idx >= 0 ? idx : -1;
         });
       });
 
       var demoBlink = document.getElementById("demoBlink");
       var demoWink = document.getElementById("demoWink");
+      var winkSide = "right";
       if (demoBlink) demoBlink.addEventListener("click", function () { demoFace.blink(); });
-      if (demoWink) demoWink.addEventListener("click", function () { demoFace.wink("left"); });
+      if (demoWink) {
+        demoWink.addEventListener("click", function () {
+          winkSide = winkSide === "left" ? "right" : "left";
+          demoFace.wink(winkSide);
+        });
+      }
 
       if (finePointer && !reduced) {
         demoCanvas.addEventListener("pointermove", function (e) {
@@ -332,6 +337,9 @@
     });
     groups.forEach(function (g) {
       g.hidden = target !== "all" && g.dataset.group !== target;
+      if (!g.hidden && g.dataset.group === "systems" && demoFace) {
+        requestAnimationFrame(function () { demoFace.resize(); });
+      }
     });
   }
 

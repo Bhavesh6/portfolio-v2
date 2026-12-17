@@ -66,6 +66,7 @@
       mCurve: cfg.mCurve !== undefined ? cfg.mCurve : 0.16,
       mWidth: cfg.mWidth !== undefined ? cfg.mWidth : 64,
       omega: cfg.omega || 13,
+      zeta: cfg.zeta !== undefined ? cfg.zeta : 1.0,
       left: left,
       right: right
     };
@@ -76,35 +77,35 @@
     calm: makePreset({ mCurve: 0.20, omega: 12 }),
     idle: makePreset({ mCurve: 0.20, omega: 12 }),
     happy: makePreset({
-      fcy: -5, mCurve: 0.75, mWidth: 76, omega: 14,
+      fcy: -5, mCurve: 0.75, mWidth: 76, omega: 14, zeta: 0.86,
       left: { sx: 1.08, sy: 0.92, uorx: 0.44, uory: 0.44, lorx: 0.18, lory: 0.18, lly: 0.46, llb: -0.72 }
     }),
     glee: makePreset({
-      fcy: -10, mCurve: 0.88, mWidth: 82, omega: 15,
+      fcy: -16, mCurve: 0.88, mWidth: 82, omega: 15, zeta: 0.80,
       left: { sx: 1.10, sy: 0.86, uirx: 0.44, uiry: 0.44, uorx: 0.48, uory: 0.48, lly: 0.56, llb: -0.88 }
     }),
     curious: makePreset({
-      fang: 7.5, mCurve: 0.14, omega: 16,
+      fang: 7.5, mCurve: 0.14, omega: 16, zeta: 0.74,
       left: { sx: 1.15, sy: 1.18, ulb: -0.26, hy: -0.18 },
       right: { sx: 1.06, sy: 0.88, ulb: -0.12, hy: -0.10 }
     }),
     listening: makePreset({
-      fang: 4.0, mCurve: 0.18, omega: 16,
+      fang: 4.0, mCurve: 0.18, omega: 16, zeta: 0.74,
       left: { sx: 1.14, sy: 1.16, ulb: -0.22, hy: -0.10 },
       right: { sx: 1.10, sy: 1.02, ulb: -0.16, hy: -0.10 }
     }),
     focused: makePreset({
-      fcy: -6, mCurve: 0.05, omega: 15,
-      left: { cx: 4, sx: 1.02, sy: 0.88, uirx: 0.14, uiry: 0.14, uorx: 0.14, uory: 0.14, lirx: 0.14, liry: 0.14, lorx: 0.14, lory: 0.14, uly: 0.34, lly: 0.34 },
-      right: { cx: -4, sx: 1.02, sy: 0.88, uirx: 0.14, uiry: 0.14, uorx: 0.14, uory: 0.14, lirx: 0.14, liry: 0.14, lorx: 0.14, lory: 0.14, uly: 0.34, lly: 0.34 }
+      fcy: -10, mCurve: 0.05, omega: 15,
+      left: { cx: 6, sx: 1.02, sy: 0.88, uirx: 0.14, uiry: 0.14, uorx: 0.14, uory: 0.14, lirx: 0.14, liry: 0.14, lorx: 0.14, lory: 0.14, uly: 0.34, lly: 0.34 },
+      right: { cx: -6, sx: 1.02, sy: 0.88, uirx: 0.14, uiry: 0.14, uorx: 0.14, uory: 0.14, lirx: 0.14, liry: 0.14, lorx: 0.14, lory: 0.14, uly: 0.34, lly: 0.34 }
     }),
     thinking: makePreset({
-      fang: 3.0, mCurve: -0.06, omega: 14,
+      fang: 3.0, mCurve: -0.06, omega: 16, zeta: 0.74,
       left: { sx: 1.02, sy: 1.04, uly: 0.0, ulb: -0.10 },
       right: { sx: 1.02, sy: 0.96, uirx: 0.18, uiry: 0.18, uly: 0.36, ula: -4, ulb: 0.48, lly: 0.08 }
     }),
     skeptic: makePreset({
-      fang: 3.0, mCurve: -0.06, omega: 14,
+      fang: 3.0, mCurve: -0.06, omega: 16, zeta: 0.74,
       left: { sx: 1.02, sy: 1.04, uly: 0.0, ulb: -0.10 },
       right: { sx: 1.02, sy: 0.96, uirx: 0.18, uiry: 0.18, uly: 0.36, ula: -4, ulb: 0.48, lly: 0.08 }
     }),
@@ -113,39 +114,38 @@
       left: { sx: 1.04, sy: 1.04, lly: 0.16, llb: -0.30 }
     }),
     surprised: makePreset({
-      fsx: 1.06, fsy: 1.08, mOpen: 0.35, mCurve: -0.10, mWidth: 46, omega: 20,
+      fsx: 1.06, fsy: 1.08, mOpen: 0.35, mCurve: -0.10, mWidth: 46, omega: 20, zeta: 0.48,
       left: { sx: 1.18, sy: 1.22, ula: -6, ulb: -0.22 }
     }),
     awe: makePreset({
-      fsx: 1.06, fsy: 1.08, mOpen: 0.32, mCurve: 0.35, mWidth: 54, omega: 18,
-      left: { sx: 1.18, sy: 1.22, uorx: 0.42, uory: 0.42, ulb: -0.20, lly: 0.08, llb: -0.18 }
+      fsx: 1.06, fsy: 1.08, mOpen: 0.32, mCurve: 0.35, mWidth: 48, omega: 14, zeta: 0.58,
+      left: { sx: 1.20, sy: 1.28, uirx: 0.46, uiry: 0.46, uorx: 0.48, uory: 0.48, lirx: 0.46, liry: 0.46, lorx: 0.48, lory: 0.48 }
     }),
     worried: makePreset({
       fcy: 2, mCurve: -0.38, omega: 11,
       left: { sx: 1.02, sy: 0.96, uirx: 0.20, uiry: 0.20, uly: 0.10, ula: -16, ulb: 0.04, lly: 0.04 }
     }),
     sad: makePreset({
-      fcy: 6, mCurve: -0.55, omega: 11,
+      fcy: 7, mCurve: -0.55, omega: 11,
       left: { sy: 0.84, uirx: 0.20, uiry: 0.20, uly: 0.16, ula: -22, ulb: 0.08, lly: 0.08 }
     }),
     squint: makePreset({
-      fcy: -3, mCurve: 0.0, omega: 15,
+      fcy: -4, mCurve: 0.0, omega: 15,
       left: { cx: 4, sx: 1.06, sy: 0.86, uirx: 0.12, uiry: 0.12, uorx: 0.12, uory: 0.12, lirx: 0.12, liry: 0.12, lorx: 0.12, lory: 0.12, uly: 0.40, lly: 0.40 },
       right: { cx: -4, sx: 1.06, sy: 0.86, uirx: 0.12, uiry: 0.12, uorx: 0.12, uory: 0.12, lirx: 0.12, liry: 0.12, lorx: 0.12, lory: 0.12, uly: 0.40, lly: 0.40 }
     }),
     sleepy: makePreset({
-      fcy: 5, fsy: 0.94, mOpen: 0.18, mCurve: -0.06, omega: 9,
+      fcy: 5, fsy: 0.94, mOpen: 0.18, mCurve: -0.06, omega: 9, zeta: 1.15,
       left: { sy: 0.92, uly: 0.50, ula: -4, ulb: 0.24, lly: 0.14, llb: -0.10 }
     }),
     angry: makePreset({
-      fcy: 8, mCurve: -0.45, omega: 18,
-      left: { cx: 4, sx: 1.02, sy: 0.90, uirx: 0.14, uiry: 0.14, lirx: 0.40, liry: 0.40, lorx: 0.40, lory: 0.40, uly: 0.32, ula: 16, ulb: 0.05, lly: 0.16, llb: -0.10 },
-      right: { cx: -4, sx: 1.02, sy: 0.90, uirx: 0.14, uiry: 0.14, lirx: 0.40, liry: 0.40, lorx: 0.40, lory: 0.40, uly: 0.32, ula: 16, ulb: 0.05, lly: 0.16, llb: -0.10 }
+      fcy: 10, mCurve: -0.45, omega: 18,
+      left: { cx: 6, sx: 1.02, sy: 0.90, uirx: 0.14, uiry: 0.14, lirx: 0.40, liry: 0.40, lorx: 0.40, lory: 0.40, uly: 0.32, ula: 16, ulb: 0.05, lly: 0.16, llb: -0.10 },
+      right: { cx: -6, sx: 1.02, sy: 0.90, uirx: 0.14, uiry: 0.14, lirx: 0.40, liry: 0.40, lorx: 0.40, lory: 0.40, uly: 0.32, ula: 16, ulb: 0.05, lly: 0.16, llb: -0.10 }
     })
   };
 
-  function springStep(val, vel, target, omega, dt) {
-    var zeta = 0.82;
+  function springStep(val, vel, target, omega, zeta, dt) {
     var acc = omega * omega * (target - val) - 2 * zeta * omega * vel;
     vel += acc * dt;
     val += vel * dt;
@@ -159,10 +159,23 @@
     var br = side < 0 ? { rx: p.lirx, ry: p.liry } : { rx: p.lorx, ry: p.lory };
     var bl = side < 0 ? { rx: p.lorx, ry: p.lory } : { rx: p.lirx, ry: p.liry };
 
-    var tlrx = Math.min(w * 0.48, tl.rx * w), tlry = Math.min(h * 0.48, tl.ry * h);
-    var trrx = Math.min(w * 0.48, tr.rx * w), trry = Math.min(h * 0.48, tr.ry * h);
-    var brrx = Math.min(w * 0.48, br.rx * w), brry = Math.min(h * 0.48, br.ry * h);
-    var blrx = Math.min(w * 0.48, bl.rx * w), blry = Math.min(h * 0.48, bl.ry * h);
+    var tlrx = Math.max(0, tl.rx * w), tlry = Math.max(0, tl.ry * h);
+    var trrx = Math.max(0, tr.rx * w), trry = Math.max(0, tr.ry * h);
+    var brrx = Math.max(0, br.rx * w), brry = Math.max(0, br.ry * h);
+    var blrx = Math.max(0, bl.rx * w), blry = Math.max(0, bl.ry * h);
+
+    var scaleF = 1;
+    if (tlrx + trrx > 1e-6) scaleF = Math.min(scaleF, w / (tlrx + trrx));
+    if (blrx + brrx > 1e-6) scaleF = Math.min(scaleF, w / (blrx + brrx));
+    if (tlry + blry > 1e-6) scaleF = Math.min(scaleF, h / (tlry + blry));
+    if (trry + brry > 1e-6) scaleF = Math.min(scaleF, h / (trry + brry));
+    if (scaleF < 1) {
+      tlrx *= scaleF; tlry *= scaleF;
+      trrx *= scaleF; trry *= scaleF;
+      brrx *= scaleF; brry *= scaleF;
+      blrx *= scaleF; blry *= scaleF;
+    }
+
     var k = 0.55228;
 
     ctx.beginPath();
@@ -180,33 +193,31 @@
 
   function carveLid(ctx, x, y, w, h, side, isUpper, depthFrac, angleDeg, bend) {
     if (depthFrac <= 0.002 && Math.abs(bend) <= 0.002 && Math.abs(angleDeg) <= 0.2) return;
-    var steps = 10;
-    var angRad = (angleDeg * Math.PI) / 180;
-    var tiltShift = Math.tan(angRad) * (w * 0.35);
-    var innerTilt = side < 0 ? tiltShift : -tiltShift;
-    var outerTilt = -innerTilt;
+    var pad = Math.max(20, w * 0.25);
+    var thetaEff = side < 0 ? angleDeg : -angleDeg;
+    var deltaY = Math.tan((clamp(thetaEff, -45, 45) * Math.PI) / 180) * (w * 0.5 + pad);
 
     ctx.beginPath();
     if (isUpper) {
-      ctx.moveTo(x - 4, y - 6);
-      for (var i = 0; i <= steps; i++) {
-        var xf = i / steps;
-        var baseLine = y + depthFrac * h;
-        var edgeTilt = lerp(side < 0 ? outerTilt : innerTilt, side < 0 ? innerTilt : outerTilt, smoothstep(xf));
-        var arch = bend * h * 0.45 * Math.sin(xf * Math.PI);
-        ctx.lineTo(x + xf * w, baseLine + edgeTilt + arch);
-      }
-      ctx.lineTo(x + w + 4, y - 6);
+      var yBase = y + depthFrac * h;
+      var yLeft = yBase - deltaY;
+      var yRight = yBase + deltaY;
+      var yCtrl = yBase + bend * h * 0.45;
+      var topEdge = y - pad - Math.abs(deltaY) - h * 0.6;
+      ctx.moveTo(x - pad, topEdge);
+      ctx.lineTo(x + w + pad, topEdge);
+      ctx.lineTo(x + w + pad, yRight);
+      ctx.quadraticCurveTo(x + w * 0.5, yCtrl, x - pad, yLeft);
     } else {
-      ctx.moveTo(x - 4, y + h + 6);
-      for (var j = 0; j <= steps; j++) {
-        var xf2 = j / steps;
-        var baseLine2 = y + h - depthFrac * h;
-        var edgeTilt2 = lerp(side < 0 ? outerTilt : innerTilt, side < 0 ? innerTilt : outerTilt, smoothstep(xf2));
-        var arch2 = -bend * h * 0.45 * Math.sin(xf2 * Math.PI);
-        ctx.lineTo(x + xf2 * w, baseLine2 - edgeTilt2 + arch2);
-      }
-      ctx.lineTo(x + w + 4, y + h + 6);
+      var yBase2 = y + h - depthFrac * h;
+      var yLeft2 = yBase2 - deltaY;
+      var yRight2 = yBase2 + deltaY;
+      var yCtrl2 = yBase2 + bend * h * 0.45;
+      var botEdge = y + h + pad + Math.abs(deltaY) + h * 0.6;
+      ctx.moveTo(x - pad, botEdge);
+      ctx.lineTo(x + w + pad, botEdge);
+      ctx.lineTo(x + w + pad, yRight2);
+      ctx.quadraticCurveTo(x + w * 0.5, yCtrl2, x - pad, yLeft2);
     }
     ctx.closePath();
     ctx.fill();
@@ -247,9 +258,14 @@
     this._nextLook = rand(2.0, 4.6);
     this._pointer = null;
     this._raf = null;
+    this._blinkTimer = null;
+    this._winkTimer = null;
     this._last = 0;
     this._w = 0;
     this._h = 0;
+    this._dpr = 1;
+    this._eyeScratch = document.createElement("canvas");
+    this._eyeScratchCtx = this._eyeScratch.getContext("2d");
 
     this.resize();
     if (global.ResizeObserver) {
@@ -269,10 +285,15 @@
       this.canvas.width = w;
       this.canvas.height = h;
     }
+    if (this._eyeScratch.width !== w || this._eyeScratch.height !== h) {
+      this._eyeScratch.width = w;
+      this._eyeScratch.height = h;
+    }
+    this._dpr = dpr;
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     this._w = r.width;
     this._h = r.height;
-    if (this.reduced) this.draw();
+    if (this.reduced || !this._raf) this.draw();
   };
 
   RobotFace.prototype.setState = function (name) {
@@ -280,19 +301,59 @@
     if (!PRESETS[key]) return;
     this.state = key;
     this.target = makePreset(PRESETS[key]);
-    if (this.reduced) {
+    if (this.reduced || !this._raf) {
       this.cur = makePreset(PRESETS[key]);
+      this.vel.fcx = 0; this.vel.fcy = 0; this.vel.fsx = 0; this.vel.fsy = 0;
+      this.vel.fang = 0; this.vel.mOpen = 0; this.vel.mCurve = 0; this.vel.mWidth = 0;
+      for (var i = 0; i < EYE_KEYS.length; i++) {
+        this.vel.left[EYE_KEYS[i]] = 0;
+        this.vel.right[EYE_KEYS[i]] = 0;
+      }
       this.draw();
     }
   };
 
   RobotFace.prototype.blink = function () {
+    if (this.reduced || !this._raf) {
+      if (this._blinkTimer) {
+        clearTimeout(this._blinkTimer);
+        this._blinkTimer = null;
+      }
+      this._blinkT = 0.17 * 0.33;
+      this.draw();
+      var self = this;
+      this._blinkTimer = setTimeout(function () {
+        self._blinkTimer = null;
+        if (self._raf && !self.reduced) return;
+        self._blinkT = null;
+        self.draw();
+      }, 160);
+      return;
+    }
     if (this._blinkT === null) this._blinkT = 0;
   };
 
   RobotFace.prototype.wink = function (side) {
+    var targetSide = side === "right" ? 1 : -1;
+    if (this.reduced || !this._raf) {
+      if (this._winkTimer) {
+        clearTimeout(this._winkTimer);
+        this._winkTimer = null;
+      }
+      this._winkSide = targetSide;
+      this._winkT = 0.15;
+      this.draw();
+      var self = this;
+      this._winkTimer = setTimeout(function () {
+        self._winkTimer = null;
+        if (self._raf && !self.reduced) return;
+        self._winkT = null;
+        self.draw();
+      }, 160);
+      return;
+    }
     if (this._winkT === null) {
-      this._winkSide = side === "right" ? 1 : -1;
+      this._winkSide = targetSide;
       this._winkT = 0;
     }
   };
@@ -304,23 +365,28 @@
   RobotFace.prototype.update = function (dt) {
     this._t += dt;
     var w = this.target.omega || 13;
+    var z = this.target.zeta !== undefined ? this.target.zeta : 1.0;
+    var nSub = Math.max(1, Math.ceil((dt * w) / 0.25));
+    var subDt = dt / nSub;
 
-    // Layer 1: Damped spring step toward target preset
+    // Layer 1: Damped spring sub-steps toward target preset
     var globals = ["fcx", "fcy", "fsx", "fsy", "fang", "mOpen", "mCurve", "mWidth"];
-    for (var g = 0; g < globals.length; g++) {
-      var gk = globals[g];
-      var resG = springStep(this.cur[gk], this.vel[gk], this.target[gk], w, dt);
-      this.cur[gk] = resG[0];
-      this.vel[gk] = resG[1];
-    }
-    for (var i = 0; i < EYE_KEYS.length; i++) {
-      var ek = EYE_KEYS[i];
-      var resL = springStep(this.cur.left[ek], this.vel.left[ek], this.target.left[ek], w, dt);
-      this.cur.left[ek] = resL[0];
-      this.vel.left[ek] = resL[1];
-      var resR = springStep(this.cur.right[ek], this.vel.right[ek], this.target.right[ek], w, dt);
-      this.cur.right[ek] = resR[0];
-      this.vel.right[ek] = resR[1];
+    for (var s = 0; s < nSub; s++) {
+      for (var g = 0; g < globals.length; g++) {
+        var gk = globals[g];
+        var resG = springStep(this.cur[gk], this.vel[gk], this.target[gk], w, z, subDt);
+        this.cur[gk] = resG[0];
+        this.vel[gk] = resG[1];
+      }
+      for (var i = 0; i < EYE_KEYS.length; i++) {
+        var ek = EYE_KEYS[i];
+        var resL = springStep(this.cur.left[ek], this.vel.left[ek], this.target.left[ek], w, z, subDt);
+        this.cur.left[ek] = resL[0];
+        this.vel.left[ek] = resL[1];
+        var resR = springStep(this.cur.right[ek], this.vel.right[ek], this.target.right[ek], w, z, subDt);
+        this.cur.right[ek] = resR[0];
+        this.vel.right[ek] = resR[1];
+      }
     }
 
     // Autonomous idle gaze & blinking
@@ -359,7 +425,7 @@
     }
     if (this._winkT !== null) {
       this._winkT += dt;
-      if (this._winkT >= 0.24) this._winkT = null;
+      if (this._winkT >= 0.30) this._winkT = null;
     }
   };
 
@@ -368,6 +434,10 @@
     if (!W || !H) return;
     var ctx = this.ctx;
     ctx.clearRect(0, 0, W, H);
+    if (this._eyeScratch.width !== this.canvas.width || this._eyeScratch.height !== this.canvas.height) {
+      this._eyeScratch.width = this.canvas.width;
+      this._eyeScratch.height = this.canvas.height;
+    }
 
     // Layer 2: KeepFaceAlive respiration + multi-sine micro-saccade wander
     var isSleepy = this.state === "sleepy";
@@ -387,9 +457,13 @@
       dartSy = 1 + ks * uy * uy - 0.5 * ks * ux * ux;
     }
 
-    // Layer 4: Smoothstep blink + single-eye wink
-    var blinkAmt = this._blinkT === null ? 0 : Math.sin((this._blinkT / 0.17) * Math.PI);
-    var winkAmt = this._winkT === null ? 0 : Math.sin((this._winkT / 0.24) * Math.PI);
+    // Layer 4: Asymmetric smoothstep blink + single-eye wink
+    var blinkAmt = 0;
+    if (this._blinkT !== null) {
+      var bu = clamp(this._blinkT / 0.17, 0, 1);
+      blinkAmt = bu <= 0.33 ? smoothstep(bu / 0.33) : smoothstep((1 - bu) / 0.67);
+    }
+    var winkAmt = this._winkT === null ? 0 : Math.sin(clamp(this._winkT / 0.30, 0, 1) * Math.PI);
     var talkPulse = (!this.reduced && this.state === "speaking")
       ? 0.5 + 0.5 * Math.sin(this._t * 11) * Math.cos(this._t * 6.3)
       : 0;
@@ -403,10 +477,13 @@
     var gy = this._lookY * H * 0.085;
     var centerX = W * 0.5 + (this.cur.fcx * 0.35 * scaleRef) + gx + microX;
     var centerY = H * 0.45 + (this.cur.fcy * 0.35 * scaleRef) + gy + microY + respSin * 1.8 + blinkAmt * 3;
+    var fangRad = (this.cur.fang * Math.PI) / 180;
+    var dpr = this._dpr || 1;
+    var sctx = this._eyeScratchCtx;
 
     ctx.save();
     ctx.translate(centerX, centerY);
-    ctx.rotate((this.cur.fang * Math.PI) / 180);
+    ctx.rotate(fangRad);
 
     var eyes = [
       { side: -1, p: this.cur.left, conv: 1 + 0.06 * this._lookX },
@@ -423,37 +500,49 @@
       var ex = item.side * eyeGap + ep.cx * 0.35 * scaleRef - ew * 0.5;
       var ey = ep.cy * 0.35 * scaleRef - eh * 0.5;
 
-      // Render onto offscreen-like isolated step via save/destination-out per eye
-      ctx.save();
-      ctx.translate(ex + ew * 0.5, ey + eh * 0.5);
-      ctx.rotate((ep.ang * Math.PI) / 180);
-      ctx.translate(-(ex + ew * 0.5), -(ey + eh * 0.5));
+      // Render onto isolated offscreen scratch canvas per eye so destination-out cannot erase sibling eye
+      sctx.setTransform(1, 0, 0, 1, 0, 0);
+      sctx.clearRect(0, 0, this._eyeScratch.width, this._eyeScratch.height);
+      sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sctx.translate(centerX, centerY);
+      sctx.rotate(fangRad);
+      sctx.translate(ex + ew * 0.5, ey + eh * 0.5);
+      sctx.rotate((ep.ang * Math.PI) / 180);
+      sctx.translate(-(ex + ew * 0.5), -(ey + eh * 0.5));
 
-      ctx.fillStyle = this.color;
-      traceFourCornerEye(ctx, ex, ey, ew, eh, item.side, ep);
-      ctx.fill();
+      sctx.globalCompositeOperation = "source-over";
+      sctx.globalAlpha = 1;
+      sctx.fillStyle = this.color;
+      traceFourCornerEye(sctx, ex, ey, ew, eh, item.side, ep);
+      sctx.fill();
 
       // Specular hotspot inside eye
-      ctx.save();
-      traceFourCornerEye(ctx, ex, ey, ew, eh, item.side, ep);
-      ctx.clip();
-      ctx.globalAlpha = 0.22;
-      ctx.fillStyle = this.highlightColor;
+      sctx.save();
+      traceFourCornerEye(sctx, ex, ey, ew, eh, item.side, ep);
+      sctx.clip();
+      sctx.globalAlpha = 0.22;
+      sctx.fillStyle = this.highlightColor;
       var hx = ex + ew * (0.5 + clamp(ep.hx + 0.18 * this._lookX, -0.4, 0.4));
       var hy = ey + eh * (0.5 + clamp(ep.hy + 0.12 * this._lookY, -0.4, 0.4));
-      ctx.beginPath();
-      ctx.ellipse(hx, hy, ew * 0.22, eh * 0.16, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
+      sctx.beginPath();
+      sctx.ellipse(hx, hy, ew * 0.22, eh * 0.16, 0, 0, Math.PI * 2);
+      sctx.fill();
+      sctx.restore();
 
       // Carve curved upper & lower eyelids
-      ctx.save();
-      ctx.globalCompositeOperation = "destination-out";
+      sctx.save();
+      sctx.globalCompositeOperation = "destination-out";
+      sctx.globalAlpha = 1;
+      sctx.fillStyle = this.color;
       var uly = clamp(ep.uly + ef * (1 - ep.uly), 0, 1);
-      carveLid(ctx, ex, ey, ew, eh, item.side, true, uly, ep.ula, ep.ulb);
-      carveLid(ctx, ex, ey, ew, eh, item.side, false, ep.lly, ep.lla, ep.llb);
-      ctx.restore();
+      carveLid(sctx, ex, ey, ew, eh, item.side, true, uly, ep.ula, ep.ulb);
+      carveLid(sctx, ex, ey, ew, eh, item.side, false, ep.lly, ep.lla, ep.llb);
+      sctx.restore();
 
+      // Composite isolated eye onto main canvas
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.drawImage(this._eyeScratch, 0, 0);
       ctx.restore();
     }
 
@@ -463,24 +552,40 @@
     var mOpen = clamp(this.cur.mOpen + (this.state === "speaking" && !this.reduced ? 0.24 * talkPulse : 0), 0, 1);
     var mBend = this.cur.mCurve * H * 0.085;
 
-    ctx.strokeStyle = this.color;
-    ctx.lineWidth = Math.max(2, scaleRef * 1.9);
-    ctx.lineCap = "round";
-    ctx.globalAlpha = 0.86;
-    ctx.beginPath();
-    ctx.moveTo(-mw * 0.5, my);
-    ctx.quadraticCurveTo(0, my + mBend, mw * 0.5, my);
-    if (mOpen > 0.06) {
-      ctx.quadraticCurveTo(0, my + mBend + mOpen * H * 0.11, -mw * 0.5, my);
+    if (this.state === "speaking" || Math.abs(this.cur.mCurve) > 0.05 || mOpen > 0.02) {
+      ctx.strokeStyle = this.color;
+      ctx.fillStyle = this.color;
+      ctx.lineWidth = Math.max(2, scaleRef * 1.9);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.globalAlpha = 0.86;
+      ctx.beginPath();
+      ctx.moveTo(-mw * 0.5, my);
+      ctx.quadraticCurveTo(0, my + mBend, mw * 0.5, my);
+      if (mOpen > 0.02) {
+        ctx.quadraticCurveTo(0, my + mBend + mOpen * H * 0.11, -mw * 0.5, my);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.stroke();
+      ctx.globalAlpha = 1;
     }
-    ctx.stroke();
-    ctx.globalAlpha = 1;
 
     ctx.restore();
   };
 
   RobotFace.prototype.start = function () {
     if (this._raf) return;
+    if (this._blinkTimer) {
+      clearTimeout(this._blinkTimer);
+      this._blinkTimer = null;
+      this._blinkT = null;
+    }
+    if (this._winkTimer) {
+      clearTimeout(this._winkTimer);
+      this._winkTimer = null;
+      this._winkT = null;
+    }
     var self = this;
     if (this.reduced) {
       this.draw();
@@ -498,6 +603,16 @@
   };
 
   RobotFace.prototype.stop = function () {
+    if (this._blinkTimer) {
+      clearTimeout(this._blinkTimer);
+      this._blinkTimer = null;
+      this._blinkT = null;
+    }
+    if (this._winkTimer) {
+      clearTimeout(this._winkTimer);
+      this._winkTimer = null;
+      this._winkT = null;
+    }
     if (this._raf) {
       cancelAnimationFrame(this._raf);
       this._raf = null;
